@@ -20,6 +20,12 @@ jobs:
           cache: npm
           cache-dependency-path: movil/package-lock.json
 
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Install dependencies
         working-directory: movil
         run: npm ci --no-audit --no-fund
