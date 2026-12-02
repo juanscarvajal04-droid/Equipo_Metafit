@@ -152,14 +152,14 @@ export default function PagosView() {
               <div style={{ fontSize: "0.72rem", color: "var(--mf-muted)" }}>Afiliados</div>
             </div>
             <div style={{ background: "var(--mf-surface)", border: "1px solid var(--mf-border)", borderRadius: 12, padding: "0.75rem" }}>
-              <div style={{ fontSize: "0.65rem", color: "var(--mf-muted)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Al d\u00eda</div>
+              <div style={{ fontSize: "0.65rem", color: "var(--mf-muted)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Al día</div>
               <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "#22c55e" }}>{kpiCounts.alDia}</div>
               <div style={{ fontSize: "0.72rem", color: "var(--mf-muted)" }}>Membres\u00eda activa</div>
             </div>
             <div style={{ background: "var(--mf-surface)", border: "1px solid var(--mf-border)", borderRadius: 12, padding: "0.75rem" }}>
               <div style={{ fontSize: "0.65rem", color: "var(--mf-muted)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Por vencer</div>
               <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "#f59e0b" }}>{kpiCounts.porVencer}</div>
-              <div style={{ fontSize: "0.72rem", color: "var(--mf-muted)" }}>{'\u2264'} 10 d\u00edas</div>
+              <div style={{ fontSize: "0.72rem", color: "var(--mf-muted)" }}>{'\u2264'} 10 días</div>
             </div>
             <div style={{ background: "var(--mf-surface)", border: "1px solid var(--mf-border)", borderRadius: 12, padding: "0.75rem" }}>
               <div style={{ fontSize: "0.65rem", color: "var(--mf-muted)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Vencidos</div>
