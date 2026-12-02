@@ -1,0 +1,50 @@
+name: Build MetaFit APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    name: Build Android APK (EAS local)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: movil/package-lock.json
+
+      - name: Install dependencies
+        working-directory: movil
+        run: npm ci --no-audit --no-fund
+
+      - name: Install EAS CLI
+        run: npm install -g eas-cli@27.11.0
+
+      - name: Build APK
+        working-directory: movil
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_NO_VCS: "1"
+          CI: "1"
+        run: eas build --platform android --profile preview --local --non-interactive --output=./metafit.apk
+
+      - name: Verify APK
+        working-directory: movil
+        run: |
+          ls -lh metafit.apk
+          file metafit.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: metafit-apk
+          path: movil/metafit.apk
+          if-no-files-found: error
+          retention-days: 3

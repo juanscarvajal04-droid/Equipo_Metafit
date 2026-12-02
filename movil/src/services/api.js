@@ -8,10 +8,10 @@ const ROLE_KEY  = 'metafit_role';
 
 // ── Entorno según la plataforma ─────────────────────────────────────────
 // Platform.OS === 'web'      -> Expo corriendo en navegador (dev local) -> localhost:3001
-// Cualquier otro OS (android/ios) -> APK real -> backend de producción (Render)
+// Cualquier otro OS (android/ios) -> APK real -> backend de producción (Oracle VPS)
 const API_URL = Platform.OS === 'web'
   ? (process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3001')
-  : 'https://metafit-backend-rr18.onrender.com';
+  : 'https://132-145-203-32.sslip.io/api';
 
 const api = axios.create({
   baseURL: API_URL,
