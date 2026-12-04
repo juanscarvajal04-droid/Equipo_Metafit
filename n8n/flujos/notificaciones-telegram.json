@@ -12,6 +12,7 @@
       "name": "Webhook Nuevo Afiliado",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 1,
+      "webhookId": "125e42de-c2d8-4367-a9bb-b27f93eeef17",
       "position": [
         240,
         200
@@ -28,6 +29,7 @@
       "name": "Webhook Pago Registrado",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 1,
+      "webhookId": "e4e45230-10ef-4f47-901e-087e193f23ad",
       "position": [
         240,
         420
@@ -44,6 +46,7 @@
       "name": "Webhook Rutina Asignada",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 1,
+      "webhookId": "daef73bb-e3bf-47bf-82ae-7a407f0f0fa1",
       "position": [
         240,
         640

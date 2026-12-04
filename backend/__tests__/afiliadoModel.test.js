@@ -249,6 +249,9 @@ describe('afiliadoModel.create', () => {
       '',
       '',
       165.5,
+      null,
+      null,
+      null,
       'Inactivo',
       99,
     ]);
@@ -275,7 +278,7 @@ describe('afiliadoModel.create', () => {
     expect(hashPassword).toHaveBeenCalledWith('secreta');
     expect(conn.query.mock.calls[1][1][2]).toBe('1990-01-02');
     expect(conn.query.mock.calls[1][1][6]).toBeNull();
-    expect(conn.query.mock.calls[1][1][7]).toBe('Activo');
+    expect(conn.query.mock.calls[1][1][10]).toBe('Activo');
   });
 
   test('hace rollback si falla la transacción', async () => {

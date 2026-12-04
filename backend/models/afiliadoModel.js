@@ -200,6 +200,7 @@ const AfiliadoModel = {
         a.documento, a.fecha_nacimiento,
         TIMESTAMPDIFF(YEAR, a.fecha_nacimiento, CURDATE()) AS edad,
         a.sexo, a.telefono, a.direccion, a.estatura_cm,
+        a.objetivo_fisico,
         a.estado_afiliacion, a.foto, a.fecha_registro,
         a.fecha_ultima_modificacion, a.registrado_por
       FROM AFILIADO a
@@ -335,6 +336,7 @@ const AfiliadoModel = {
       nombres, apellidos, correo, contrasena,
       documento, sexo,
       telefono, direccion, estatura_cm,
+      objetivo_fisico, nivel_experiencia, disponibilidad_semanal_dias,
     } = datos;
 
     // ── FIX: Normalizar fecha_nacimiento → YYYY-MM-DD estricto que exige MySQL ─
@@ -372,11 +374,14 @@ const AfiliadoModel = {
 
       // ── FIX: se usan las variables normalizadas (fecha_nacimiento=YYYY-MM-DD,
       //         estado_afiliacion con fallback, estatura como float).
+      const disponibilidad = Number.parseInt(disponibilidad_semanal_dias, 10);
       await conn.query(
         `INSERT INTO AFILIADO
            (id_usuario, documento, fecha_nacimiento, sexo,
-            telefono, direccion, estatura_cm, estado_afiliacion, registrado_por)
-         VALUES (?,?,?,?,?,?,?,?,?)`,
+            telefono, direccion, estatura_cm,
+            objetivo_fisico, nivel_experiencia, disponibilidad_semanal_dias,
+            estado_afiliacion, registrado_por)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
         [
           id_usuario,
           documento,
@@ -385,6 +390,9 @@ const AfiliadoModel = {
           telefono || '',
           direccion || '',
           Number.parseFloat(estatura_cm) > 0 ? Number.parseFloat(estatura_cm) : null,
+          objetivo_fisico || null,
+          nivel_experiencia || null,
+          Number.isFinite(disponibilidad) ? disponibilidad : null,
           estado_afiliacion,
           registrado_por,
         ]

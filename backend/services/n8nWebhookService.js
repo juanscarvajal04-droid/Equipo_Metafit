@@ -71,7 +71,7 @@ async function notificarNuevoAfiliado(afiliado, passwordTemporal) {
       nombre: afiliado.nombres ? `${afiliado.nombres} ${afiliado.apellidos || ''}`.trim() : 'Sin nombre',
       correo: afiliado.correo,
       telefono: afiliado.telefono || null,
-      documento: afiliado.numero_documento || null,
+      documento: afiliado.documento || afiliado.numero_documento || null,
       objetivo: afiliado.objetivo_fisico || null,
     },
     password_temporal: passwordTemporal || null,

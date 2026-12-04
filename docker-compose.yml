@@ -28,7 +28,7 @@ services:
       # Forzar utf8mb4 desde arranque para evitar problemas de encoding
       MYSQL_INITDB_SKIP_TZINFO: "true"
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       # Se monta la CARPETA completa. Docker ejecuta TODOS los .sql en
       # orden lexicográfico, que ya coincide con las dependencias:
@@ -139,24 +139,29 @@ services:
 
   # ──────────────────────────────────────────────────────────
   # SERVICIO 5: n8n — Automatización y workflows
-  # Acceso: http://localhost:5678
-  # Usuario: admin  |  Contraseña: Admin123!
+  # Solo escucha en loopback; el backend lo consume en http://n8n:5678
+  # Para abrir la UI: ssh -L 5678:127.0.0.1:5678 ubuntu@132.145.203.32
+  #                   luego http://localhost:5678
   # ──────────────────────────────────────────────────────────
   n8n:
-    image: n8nio/n8n
+    image: n8nio/n8n:3.4.4
     container_name: metafit_n8n
     restart: unless-stopped
     environment:
-      - N8N_BASIC_AUTH_ACTIVE=true
-      - N8N_BASIC_AUTH_USER=admin
-      - N8N_BASIC_AUTH_PASSWORD=Admin123!
+      - TZ=America/Bogota
       - GENERIC_TIMEZONE=America/Bogota
       - N8N_HOST=localhost
       - N8N_PORT=5678
       - N8N_PROTOCOL=http
-      - WEBHOOK_URL=http://localhost:5678/
+      # Clave estable: si cambia, las credenciales guardadas dejan de descifrarse.
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - N8N_WEBHOOK_URL=http://localhost:5678/
+      # La UI se usa por túnel SSH sobre http://localhost.
+      - N8N_SECURE_COOKIE=false
+      - N8N_DIAGNOSTICS_ENABLED=false
     ports:
-      - "5678:5678"
+      # Solo loopback: NO expuesto a Internet.
+      - "127.0.0.1:5678:5678"
     volumes:
       - n8n_data:/home/node/.n8n
     networks:
