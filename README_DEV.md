@@ -34,12 +34,13 @@ Equipo_Metafit/
 ├── frontend_web/            Aplicación web React + Vite
 ├── movil/                   App Android con Expo / React Native
 ├── database/                Scripts SQL 01 → 05
+├── deploy/                  Docker Compose y Nginx de la VPS de Oracle
 ├── postman/                 Colecciones Web y Móvil
 ├── documentacion/           Manuales, auditorías y diagramas
 ├── scripts/                 Utilidades de normalización de cobertura
 ├── .github/workflows/       CI/CD de GitHub Actions
 ├── docker-compose.yml       Entorno local completo
-├── render.yaml              Referencia de despliegue del backend
+├── render.yaml              Referencia de despliegue en Render
 ├── .env.example             Plantilla de variables de entorno
 ├── README.md                Presentación / producción
 └── README_DEV.md            Esta guía
@@ -75,9 +76,13 @@ Variables principales:
 | `CLOUDINARY_API_KEY` | vacío | API key de Cloudinary |
 | `CLOUDINARY_API_SECRET` | vacío | API secret de Cloudinary |
 | `URL_APK` | URL pública del APK | Enlace usado en correos y respuestas |
-| `N8N_WEBHOOK_URL` | `http://n8n:5678` | Webhook interno opcional de n8n |
+| `FRONTEND_URL` | `https://metafit-frontend-78x6.onrender.com` | Enlace público usado en correos y notificaciones |
+| `N8N_WEBHOOK_URL` | `http://n8n:5678` | Webhook interno del contenedor n8n |
+| `N8N_ENCRYPTION_KEY` | cadena de 64 hex | Cifra las credenciales de n8n; no cambiar tras el primer arranque |
 
 Para correo opcional (Brevo/SMTP), agrega las variables `BREVO_API_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` y `SMTP_FROM` según lo definido en `docker-compose.yml`.
+
+> En la VPS de producción, `DB_HOST=db` y `N8N_WEBHOOK_URL=http://n8n:5678` porque el backend, MariaDB y n8n comparten la red Docker `metafit_net`. No uses `localhost` para esas conexiones internas.
 
 > **Nunca subas `.env` al repositorio.** Usa `.env.example` como plantilla y comparte los secretos por un canal privado.
 
@@ -89,7 +94,7 @@ Para correo opcional (Brevo/SMTP), agrega las variables `BREVO_API_KEY`, `SMTP_H
 VITE_API_URL=http://localhost:3001
 ```
 
-En Render se configura `VITE_API_URL=https://metafit-backend-rr18.onrender.com`.
+En producción se configura `VITE_API_URL=https://132-145-203-32.sslip.io/api`, tanto en el frontend estático de Render como en el build que sirve Nginx en la VPS.
 
 ### 3.3 App móvil
 
@@ -98,7 +103,7 @@ La app decide la URL según la plataforma en `movil/src/services/api.js`:
 | Ejecución | URL del backend |
 |---|---|
 | Expo web | `EXPO_PUBLIC_API_URL` o `http://localhost:3001` |
-| Android (Expo Go o APK) | `https://metafit-backend-rr18.onrender.com` |
+| Android (Expo Go o APK) | `https://132-145-203-32.sslip.io/api` |
 
 Para cambiar la URL de Expo web:
 
@@ -106,11 +111,13 @@ Para cambiar la URL de Expo web:
 EXPO_PUBLIC_API_URL=http://localhost:3001
 ```
 
-El APK compilado usa el backend de producción; no cambies esa URL sin coordinar una nueva compilación.
+El APK compilado usa la API de producción en la VPS de Oracle; no cambies esa URL sin coordinar una nueva compilación.
 
 ---
 
-## 4. Levantar el entorno local con Docker
+## 4. Docker: entorno local y VPS de producción
+
+### 4.1 Entorno local
 
 Desde la raíz del repositorio:
 
@@ -162,6 +169,46 @@ docker compose up -d --build
 ```
 
 > La primera ejecución tarda más porque MariaDB inicializa el volumen y ejecuta los scripts SQL.
+
+### 4.2 VPS de producción (Oracle)
+
+La VPS de Oracle ejecuta el **backend, la base de datos y n8n** con Docker Compose. El frontend web sigue desplegado en Render y consume la API pública de la VPS.
+
+| Servicio | Contenedor | Detalle |
+|---|---|---|
+| `db` | `metafit_db` | MariaDB 11, publicada solo en `127.0.0.1:3306` |
+| `backend` | `metafit_backend` | Node.js + Express, publicado solo en `127.0.0.1:3001` |
+| `frontend_prod` | `metafit_frontend_prod` | Nginx con una copia estática del frontend y reverse proxy de `/api`, TLS en `80`/`443` |
+| `n8n` | `metafit_n8n` | n8n 3.4.4, publicado solo en `127.0.0.1:5678` |
+| `phpmyadmin` | `metafit_phpmyadmin` | Opcional, puerto `8080`; se usa por túnel SSH |
+
+- **Nginx** sirve el frontend estático y hace reverse proxy de `/api`, `/uploads` y `/health` hacia `backend:3001`. La configuración está en [`deploy/nginx.conf`](./deploy/nginx.conf).
+- **Let's Encrypt** emite el certificado de `132-145-203-32.sslip.io`. `certbot.timer` renueva por webroot (`/var/www/certbot`) y recarga Nginx con el hook configurado.
+- **Firewall de OCI:** solo se abren `22`, `80` y `443`. MySQL, backend, n8n y phpMyAdmin no son accesibles desde Internet.
+- **Persistencia:** volúmenes `metafit_db_data`, `metafit_uploads` (fotos cuando Cloudinary no está configurado) y `n8n_data`.
+- **n8n:** el backend lo consume en `http://n8n:5678`; la UI se abre por túnel SSH con `ssh -L 5678:127.0.0.1:5678 ubuntu@132.145.203.32`.
+
+Comandos de operación:
+
+```bash
+cd ~/Equipo_Metafit
+
+# Actualizar servicios
+sudo docker compose up -d db backend frontend_prod n8n
+
+# Reconstruir el frontend que sirve Nginx
+sudo docker run --rm -v "$PWD/frontend_web:/app" -w /app \
+  -e VITE_API_URL=https://132-145-203-32.sslip.io/api \
+  node:20-alpine npm run build
+sudo docker compose up -d --force-recreate frontend_prod
+
+# Estado, logs y validación de Nginx
+sudo docker ps
+sudo docker logs --tail 100 metafit_backend
+sudo docker exec metafit_frontend_prod nginx -t
+```
+
+> No reemplaces el `docker-compose.yml` de la VPS por el local a ciegas: allí `frontend_prod` monta `frontend_web/dist`, los puertos de la BD y del backend están enlazados a `127.0.0.1` y se usan los certificados de Let's Encrypt. Los detalles completos están en [`deploy/README.md`](./deploy/README.md).
 
 ---
 
@@ -432,7 +479,7 @@ git push -u origin feature/mi-cambio
 ```
 
 5. Abre un Pull Request hacia `main`. El CI debe quedar en verde antes de fusionar.
-6. Al fusionar en `main`, GitHub Actions despliega backend y frontend en Render.
+6. Al fusionar en `main`, GitHub Actions valida las suites y despliega el frontend en Render. El backend, la base de datos y n8n se actualizan en la VPS de Oracle con Docker Compose (ver sección 4.2).
 
 **No subir:** `.env`, `node_modules/`, `coverage/`, `dist/` ni credenciales reales.
 
@@ -449,6 +496,8 @@ git push -u origin feature/mi-cambio
 | El puerto 5173, 3001 u 8080 está ocupado | Otro proceso lo está usando | Detener el proceso o cambiar el puerto en `.env` |
 | Expo web no refleja cambios | Caché del bundler | Ejecutar `npx expo start -c` |
 | El APK no se instala | Firma distinta o “orígenes desconocidos” desactivado | Desinstalar la versión anterior y permitir la instalación |
+| La API de Oracle no responde | Contenedor caído o certificado vencido | Revisar `sudo docker ps`, `sudo docker logs metafit_backend` y `https://132-145-203-32.sslip.io/api/health` |
+| Error de CORS desde Render | El origen no está en `CORS_ORIGINS` | Agregar `https://metafit-frontend-78x6.onrender.com` y reiniciar el backend |
 | Render tarda en responder | Servicio gratuito en reposo | Esperar unos segundos y volver a intentar |
 
 ---
@@ -457,10 +506,10 @@ git push -u origin feature/mi-cambio
 
 | Recurso | URL |
 |---|---|
-| Web de producción | https://metafit-frontend-78x6.onrender.com |
-| Swagger / OpenAPI | https://metafit-backend-rr18.onrender.com/api-docs |
-| Health check | https://metafit-backend-rr18.onrender.com/health |
-| Adminer | https://metafit-adminer.onrender.com |
+| Web de producción (Render) | https://metafit-frontend-78x6.onrender.com |
+| API de producción (Oracle VPS) | https://132-145-203-32.sslip.io/api |
+| Swagger / OpenAPI | https://132-145-203-32.sslip.io/api/api-docs/ |
+| Health check | https://132-145-203-32.sslip.io/api/health |
 | APK Android | https://metafit-frontend-78x6.onrender.com/app/metafit.apk |
 | Repositorio | https://github.com/juanscarvajal04-droid/Equipo_Metafit |
 
@@ -471,4 +520,5 @@ Documentación relacionada:
 - [`frontend_web/README.md`](./frontend_web/README.md) — stack y estructura del frontend.
 - [`movil/README.md`](./movil/README.md) — Expo, web y APK.
 - [`database/README.md`](./database/README.md) — scripts SQL y convenciones.
+- [`deploy/README.md`](./deploy/README.md) — servicios Docker, Nginx y TLS de la VPS de Oracle.
 - [`documentacion/entornos.md`](./documentacion/entornos.md) — separación local/producción.
