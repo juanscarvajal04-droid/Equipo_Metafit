@@ -58,6 +58,8 @@ describe("<Header />", () => {
     await waitFor(() =>
       expect(post).toHaveBeenCalledWith("/usuarios/me/foto", expect.any(FormData))
     );
+    const formData = post.mock.calls[0][1];
+    expect(formData.get("foto")).toBe(archivo);
     expect(updateUser).toHaveBeenCalledWith({ foto: "/uploads/laura.png" });
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });

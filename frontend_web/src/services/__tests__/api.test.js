@@ -18,6 +18,10 @@ const { mockInstance } = vi.hoisted(() => {
 vi.mock('axios', () => ({ default: { create: vi.fn(() => mockInstance) } }));
 
 import api, { loginRequest, getAfiliados } from '../api';
+import axios from 'axios';
+
+// Capturado al importar api.js, antes de que beforeEach limpie los mocks.
+const createConfig = axios.create.mock.calls[0][0];
 
 // Los interceptores se registran una sola vez al importar api.js:
 // request.use(handler)            → calls[0][0]
@@ -77,6 +81,12 @@ describe('Interceptor de respuesta — manejo de 401', () => {
     ).rejects.toBeDefined();
     expect(localStorage.getItem('metafit_token')).toBe('token-activo');
     expect(window.location.href).not.toBe('/login');
+  });
+});
+
+describe('Configuración de Axios', () => {
+  test('no fija Content-Type global para permitir multipart/form-data', () => {
+    expect(createConfig.headers?.['Content-Type']).toBeUndefined();
   });
 });
 

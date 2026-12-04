@@ -27,9 +27,8 @@ export const API_BASE_URL = BASE_URL;
 const api = axios.create({
   baseURL: BASE_URL,
   timeout: 10000,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  // No fijar Content-Type global: Axios debe elegir application/json para
+  // objetos y multipart/form-data (con boundary) para FormData.
 });
 
 // ── Interceptor de REQUEST: adjunta el token automáticamente ─
