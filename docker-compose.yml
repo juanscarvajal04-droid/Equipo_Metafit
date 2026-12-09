@@ -174,7 +174,7 @@ services:
   # La BD REAL de producción ya vive en el VPS Oracle
   #   http://141.148.94.173:3000 (Dokploy) · MySQL 8 en 141.148.94.173:3306
   # Para ver la config equivalente en Dokploy revisá
-  #   documentacion/infraestructura_vps.md
+  #   https://github.com/juanscarvajal04-droid/Equipo_Metafit/tree/rama-documentacion/documentacion
   # ──────────────────────────────────────────────────────────
   dokploy-db-remote:
     image: mysql:8.0

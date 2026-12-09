@@ -36,7 +36,6 @@ Equipo_Metafit/
 ├── database/                Scripts SQL 01 → 05
 ├── deploy/                  Docker Compose y Nginx de la VPS de Oracle
 ├── postman/                 Colecciones Web y Móvil
-├── documentacion/           Manuales, auditorías y diagramas
 ├── scripts/                 Utilidades de normalización de cobertura
 ├── .github/workflows/       CI/CD de GitHub Actions
 ├── docker-compose.yml       Entorno local completo
@@ -45,6 +44,9 @@ Equipo_Metafit/
 ├── README.md                Presentación / producción
 └── README_DEV.md            Esta guía
 ```
+
+> La carpeta `documentacion/` ya no vive en `main`. Toda la documentación está
+> en la rama [`rama-documentacion`](https://github.com/juanscarvajal04-droid/Equipo_Metafit/tree/rama-documentacion/documentacion).
 
 ---
 
@@ -449,7 +451,7 @@ La URL pública queda disponible en:
 https://metafit-frontend-78x6.onrender.com/app/metafit.apk
 ```
 
-> El manual detallado de compilación, firma e instalación está en [`documentacion/manual_apk_movil.md`](./documentacion/manual_apk_movil.md).
+> El manual detallado de compilación, firma e instalación está en [`documentacion/manual_apk_movil.md`](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/manual_apk_movil.md).
 
 ---
 
@@ -521,4 +523,4 @@ Documentación relacionada:
 - [`movil/README.md`](./movil/README.md) — Expo, web y APK.
 - [`database/README.md`](./database/README.md) — scripts SQL y convenciones.
 - [`deploy/README.md`](./deploy/README.md) — servicios Docker, Nginx y TLS de la VPS de Oracle.
-- [`documentacion/entornos.md`](./documentacion/entornos.md) — separación local/producción.
+- [Documentación completa](https://github.com/juanscarvajal04-droid/Equipo_Metafit/tree/rama-documentacion/documentacion) — manuales, auditorías y vault en la rama `rama-documentacion`.

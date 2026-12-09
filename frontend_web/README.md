@@ -195,4 +195,4 @@ La navegación usa `HashRouter`, por lo que GTM captura los cambios de ruta medi
 - [`../README.md`](../README.md) — presentación del proyecto y enlaces de producción.
 - [`../README_DEV.md`](../README_DEV.md) — entorno local completo y flujo de trabajo.
 - [`../backend/README.md`](../backend/README.md) — API, capas y endpoints.
-- [`../documentacion/MANUAL_USUARIO.md`](../documentacion/MANUAL_USUARIO.md) — guías de uso por rol.
+- [`../documentacion/MANUAL_USUARIO.md`](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/MANUAL_USUARIO.md) — guías de uso por rol.

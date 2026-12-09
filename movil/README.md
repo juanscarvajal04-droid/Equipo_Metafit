@@ -208,7 +208,7 @@ https://metafit-frontend-78x6.onrender.com/app/metafit.apk
 
 Si el APK no instala, desinstala una versión anterior con firma distinta y vuelve a intentarlo.
 
-> El procedimiento detallado de compilación, firma y publicación está en [`../documentacion/manual_apk_movil.md`](../documentacion/manual_apk_movil.md).
+> El procedimiento detallado de compilación, firma y publicación está en [`../documentacion/manual_apk_movil.md`](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/manual_apk_movil.md).
 
 ---
 
@@ -244,6 +244,6 @@ Si el APK no instala, desinstala una versión anterior con firma distinta y vuel
 
 - [`../README.md`](../README.md) — presentación del proyecto y enlaces de producción.
 - [`../README_DEV.md`](../README_DEV.md) — entorno local completo y flujo de trabajo.
-- [`../documentacion/manual_apk_movil.md`](../documentacion/manual_apk_movil.md) — compilación y firma del APK.
+- [`../documentacion/manual_apk_movil.md`](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/manual_apk_movil.md) — compilación y firma del APK.
 - [`../backend/README.md`](../backend/README.md) — API y endpoints.
 - [`../frontend_web/README.md`](../frontend_web/README.md) — frontend web del personal.

@@ -39,7 +39,7 @@ La web y la app móvil son **dos clientes del mismo backend**: lo que registra u
 | 📱 **Descarga del APK Android** | https://metafit-frontend-78x6.onrender.com/app/metafit.apk |
 | 💻 **Repositorio GitHub** | https://github.com/juanscarvajal04-droid/Equipo_Metafit |
 
-> La base de datos y n8n viven en la VPS de Oracle y no tienen panel público: se acceden por SSH o desde el propio backend. Las credenciales completas están en [`documentacion/seguridad.md`](./documentacion/seguridad.md).
+> La base de datos y n8n viven en la VPS de Oracle y no tienen panel público: se acceden por SSH o desde el propio backend. Las credenciales completas están en [`documentacion/seguridad.md`](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/seguridad.md).
 >
 > Las notificaciones operativas se envían por **n8n + Telegram** y los correos transaccionales por **Brevo**. La UI de n8n solo se abre mediante un túnel SSH.
 >
@@ -143,6 +143,11 @@ Todas las suites de pruebas se ejecutan en cada push y el pipeline despliega aut
 
 ## Documentación
 
+> **La documentación completa vive en la rama [`rama-documentacion`](https://github.com/juanscarvajal04-droid/Equipo_Metafit/tree/rama-documentacion/documentacion).**
+> La rama `main` mantiene únicamente el código y la configuración de despliegue.
+> En `rama-documentacion` están el manual de infraestructura, los manuales
+> técnicos, las auditorías, las evidencias y el vault de Obsidian.
+
 ### Desarrollo
 
 | Documento | Contenido |
@@ -152,22 +157,24 @@ Todas las suites de pruebas se ejecutan en cada push y el pipeline despliega aut
 | [`frontend_web/README.md`](./frontend_web/README.md) | Stack, estructura de carpetas, comandos y build del frontend |
 | [`movil/README.md`](./movil/README.md) | Expo, ejecución web en `localhost:8081`, tests y compilación del APK |
 | [`database/README.md`](./database/README.md) | Orden de scripts SQL, convenciones y ejecución manual |
+| [`deploy/README.md`](./deploy/README.md) | Servicios Docker, Nginx, TLS y comandos de la VPS de Oracle |
 
-### Producción y operación
+### Producción y operación (rama `rama-documentacion`)
 
 | Documento | Contenido |
 |---|---|
-| [`documentacion/MANUAL_TECNICO.md`](./documentacion/MANUAL_TECNICO.md) | Arquitectura, endpoints, base de datos, seguridad y despliegue |
-| [`documentacion/MANUAL_USUARIO.md`](./documentacion/MANUAL_USUARIO.md) | Guías de uso por rol |
-| [`documentacion/MANUAL_POSTMAN.md`](./documentacion/MANUAL_POSTMAN.md) | Pruebas de la API con las colecciones Postman |
-| [`documentacion/entornos.md`](./documentacion/entornos.md) | Separación entre entorno local y producción |
-| [`documentacion/infraestructura_vps.md`](./documentacion/infraestructura_vps.md) | Infraestructura del backend, la BD y n8n en Oracle Cloud VPS |
-| [`deploy/README.md`](./deploy/README.md) | Servicios Docker, Nginx, TLS y comandos de la VPS de Oracle |
-| [`documentacion/manual_apk_movil.md`](./documentacion/manual_apk_movil.md) | Generación, firma y publicación del APK |
-| [`documentacion/QA_REPORT.md`](./documentacion/QA_REPORT.md) | Reporte de aseguramiento de calidad |
-| [`documentacion/seguridad.md`](./documentacion/seguridad.md) | Medidas de seguridad y rotación de credenciales |
-| [`documentacion/DIAGRAMAS.md`](./documentacion/DIAGRAMAS.md) | Diagramas de arquitectura, componentes y flujos |
-| [`documentacion/brain/Home.md`](./documentacion/brain/Home.md) | Vault de Obsidian con documentación viva del proyecto |
+| 📚 [Documentación completa](https://github.com/juanscarvajal04-droid/Equipo_Metafit/tree/rama-documentacion/documentacion) | Índice de toda la documentación del proyecto |
+| 🏗️ [INFRAESTRUCTURA_Y_DESPLIEGUE.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/INFRAESTRUCTURA_Y_DESPLIEGUE.md) | Guía desde cero: arquitectura, VPS Oracle, SSH, Docker, Nginx, TLS y n8n |
+| [MANUAL_TECNICO.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/MANUAL_TECNICO.md) | Arquitectura, endpoints, base de datos, seguridad y despliegue |
+| [MANUAL_USUARIO.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/MANUAL_USUARIO.md) | Guías de uso por rol |
+| [MANUAL_POSTMAN.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/MANUAL_POSTMAN.md) | Pruebas de la API con las colecciones Postman |
+| [entornos.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/entornos.md) | Separación entre entorno local y producción |
+| [infraestructura_vps.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/infraestructura_vps.md) | Referencia histórica de la infraestructura en Oracle |
+| [manual_apk_movil.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/manual_apk_movil.md) | Generación, firma y publicación del APK |
+| [QA_REPORT.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/QA_REPORT.md) | Reporte de aseguramiento de calidad |
+| [seguridad.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/seguridad.md) | Medidas de seguridad y rotación de credenciales |
+| [DIAGRAMAS.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/DIAGRAMAS.md) | Diagramas de arquitectura, componentes y flujos |
+| [brain/Home.md](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/brain/Home.md) | Vault de Obsidian con documentación viva del proyecto |
 
 ---
 

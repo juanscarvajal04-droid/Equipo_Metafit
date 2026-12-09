@@ -53,4 +53,4 @@ Scripts SQL del motor **MariaDB 11** (mismo motor en Docker y producción). Se n
 
 ## Nota sobre documentación histórica
 
-Los documentos en `documentacion/` y `documentacion/brain/` pueden referirse a los antiguos nombres (`01_schema.sql`, `02_seed.sql`, `04_migracion_app_movil.sql`, `05_mejoras_estructura.sql`, `06_seed_data_completo.sql`); se conservan tal cual como referencia histórica.
+Los documentos de la rama `rama-documentacion` (carpetas `documentacion/` y `documentacion/brain/`) pueden referirse a los antiguos nombres (`01_schema.sql`, `02_seed.sql`, `04_migracion_app_movil.sql`, `05_mejoras_estructura.sql`, `06_seed_data_completo.sql`); se conservan tal cual como referencia histórica.

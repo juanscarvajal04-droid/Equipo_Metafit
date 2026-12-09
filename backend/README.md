@@ -292,4 +292,4 @@ El pipeline de GitHub Actions ejecuta los tests y, al fusionar en `main`, solici
 - [`../README.md`](../README.md) — presentación del proyecto y enlaces de producción.
 - [`../README_DEV.md`](../README_DEV.md) — entorno local completo y flujo de trabajo.
 - [`../database/README.md`](../database/README.md) — detalle de los scripts SQL.
-- [`../documentacion/MANUAL_TECNICO.md`](../documentacion/MANUAL_TECNICO.md) — manual técnico general.
+- [`../documentacion/MANUAL_TECNICO.md`](https://github.com/juanscarvajal04-droid/Equipo_Metafit/blob/rama-documentacion/documentacion/MANUAL_TECNICO.md) — manual técnico general.
