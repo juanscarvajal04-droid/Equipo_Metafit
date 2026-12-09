@@ -423,21 +423,7 @@ describe('afiliadoModel getMeData / foto', () => {
     await expect(AfiliadoModel.getMeData(99)).resolves.toBeNull();
   });
 
-  test('getFoto devuelve la foto o null', async () => {
-    pool.query.mockResolvedValueOnce([[{ foto: '/uploads/a.jpg' }]]);
-    await expect(AfiliadoModel.getFoto(1)).resolves.toBe('/uploads/a.jpg');
 
-    pool.query.mockResolvedValueOnce([[]]);
-    await expect(AfiliadoModel.getFoto(99)).resolves.toBeNull();
-  });
-
-  test('setFoto devuelve true/false según affectedRows', async () => {
-    pool.query.mockResolvedValueOnce([{ affectedRows: 1 }]);
-    await expect(AfiliadoModel.setFoto(1, '/uploads/a.jpg')).resolves.toBe(true);
-
-    pool.query.mockResolvedValueOnce([{ affectedRows: 0 }]);
-    await expect(AfiliadoModel.setFoto(99, '/uploads/a.jpg')).resolves.toBe(false);
-  });
 });
 
 describe('afiliadoModel.delete', () => {

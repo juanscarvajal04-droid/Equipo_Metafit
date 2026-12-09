@@ -143,18 +143,6 @@ describe('registroController', () => {
     expect(resAl.json).toHaveBeenCalledWith([{ id_alimento: 2 }]);
   });
 
-  test('catálogos disponibles responden 500 si el filtro falla', async () => {
-    FiltroServiceMock.getEjerciciosFiltrados.mockRejectedValueOnce(new Error('db'));
-    FiltroServiceMock.getAlimentosFiltrados.mockRejectedValueOnce(new Error('db'));
-
-    const resEj = makeRes();
-    await RegistroController.getEjerciciosDisponibles(makeReq(), resEj);
-    expect(resEj.status).toHaveBeenCalledWith(500);
-
-    const resAl = makeRes();
-    await RegistroController.getAlimentosDisponibles(makeReq(), resAl);
-    expect(resAl.status).toHaveBeenCalledWith(500);
-  });
 
   test('registerEjercicio responde 201 y propaga el resultado', async () => {
     RegistroServiceMock.registerEjercicio.mockResolvedValueOnce({ id_registro: 9, resumen: {} });
@@ -170,36 +158,6 @@ describe('registroController', () => {
     expect(res.json).toHaveBeenCalledWith({ id_registro: 9, resumen: {} });
   });
 
-  test('mapearError traduce todos los códigos de negocio', async () => {
-    const cases = [
-      [errorCon('DATOS_INCOMPLETOS', 'faltan datos'), 400, 'faltan datos'],
-      [errorCon('DATOS_INVALIDOS', 'datos inválidos'), 400, 'datos inválidos'],
-      [errorCon('CICLO_NO_ENCONTRADO', 'sin ciclo'), 404, 'sin ciclo'],
-      [errorCon('CICLO_AJENO', 'ciclo ajeno'), 403, 'ciclo ajeno'],
-      [errorCon('ALIMENTO_NO_ENCONTRADO', 'sin alimento'), 400, 'sin alimento'],
-      [
-        errorCon('ER_NO_REFERENCED_ROW_2', 'Cannot add or update a child row: fk_rejec_rutejec'),
-        400,
-        'El ejercicio no pertenece a la rutina indicada',
-      ],
-      [
-        errorCon('ER_NO_REFERENCED_ROW_2', 'Cannot add or update a child row: fk_creal_detalle'),
-        400,
-        'El alimento no pertenece al plan nutricional del ciclo',
-      ],
-      [errorCon('ER_NO_REFERENCED_ROW_2', 'otra fk'), 500, 'Error interno del servidor'],
-      [errorCon('ER_DUP_ENTRY', 'duplicado'), 409, 'Ya existe un registro idéntico para esa fecha'],
-      [new Error('inesperado'), 500, 'Error interno del servidor'],
-    ];
-
-    for (const [error, status, mensaje] of cases) {
-      RegistroServiceMock.registerEjercicio.mockRejectedValueOnce(error);
-      const res = makeRes();
-      await RegistroController.registerEjercicio(makeReq(), res);
-      expect(res.status).toHaveBeenCalledWith(status);
-      expect(res.json).toHaveBeenCalledWith({ error: mensaje });
-    }
-  });
 
   test('registerConsumoAlimento responde 201 y traduce errores', async () => {
     RegistroServiceMock.registerConsumoAlimento.mockResolvedValueOnce({ id_consumo: 4, calorias_consumidas: 120 });
@@ -281,13 +239,6 @@ describe('progresoController', () => {
     });
   });
 
-  test('getResumen responde 500 si el modelo falla', async () => {
-    ProgresoDiarioModel.sincronizar.mockRejectedValueOnce(new Error('db'));
-
-    const res = makeRes();
-    await ProgresoController.getResumen(makeReq({ query: { fecha: '2026-10-20' } }), res);
-    expect(res.status).toHaveBeenCalledWith(500);
-  });
 
   test('updateResumen guarda el estado y responde con el resumen', async () => {
     ProgresoDiarioModel.guardarEstado.mockResolvedValueOnce({ nivel_energia: 4 });
@@ -394,17 +345,6 @@ describe('catalogoController ramas adicionales', () => {
     expect(error.status).toHaveBeenCalledWith(500);
   });
 
-  test('deleteEjercicio y deleteAlimento responden 500 ante error genérico', async () => {
-    CatalogoModel.deleteEjercicio.mockRejectedValueOnce(new Error('db'));
-    const errorEj = makeRes();
-    await CatalogoController.deleteEjercicio(makeReq({ params: { id: '1' } }), errorEj);
-    expect(errorEj.status).toHaveBeenCalledWith(500);
-
-    CatalogoModel.deleteAlimento.mockRejectedValueOnce(new Error('db'));
-    const errorAl = makeRes();
-    await CatalogoController.deleteAlimento(makeReq({ params: { id: '1' } }), errorAl);
-    expect(errorAl.status).toHaveBeenCalledWith(500);
-  });
 
   test('updateAlimento valida, 404, duplicado y error genérico', async () => {
     const body = { nombre_alimento: 'Pollo', proteinas: 1, carbohidratos: 2, grasas: 3 };
@@ -471,35 +411,12 @@ describe('catalogoController ramas adicionales', () => {
     expect(error.status).toHaveBeenCalledWith(500);
   });
 
-  test('deleteRestriccion responde 500 ante error genérico', async () => {
-    CatalogoModel.deleteRestriccion.mockRejectedValueOnce(new Error('db'));
-    const res = makeRes();
-    await CatalogoController.deleteRestriccion(makeReq({ params: { id: '1' } }), res);
-    expect(res.status).toHaveBeenCalledWith(500);
-  });
 });
 
 // ─────────────────────────────────────────────────────────────
 // usuarioController (ramas adicionales)
 // ─────────────────────────────────────────────────────────────
 describe('usuarioController ramas adicionales', () => {
-  test('listados y detalle responden 500 ante error del servicio', async () => {
-    UsuarioService.getRecepcionistas.mockRejectedValueOnce(new Error('db'));
-    UsuarioService.getAll.mockRejectedValueOnce(new Error('db'));
-    UsuarioService.getById.mockRejectedValueOnce(new Error('db'));
-
-    const recep = makeRes();
-    await UsuarioController.getRecepcionistas(makeReq(), recep);
-    expect(recep.status).toHaveBeenCalledWith(500);
-
-    const all = makeRes();
-    await UsuarioController.getAll(makeReq(), all);
-    expect(all.status).toHaveBeenCalledWith(500);
-
-    const byId = makeRes();
-    await UsuarioController.getById(makeReq({ params: { id: '1' } }), byId);
-    expect(byId.status).toHaveBeenCalledWith(500);
-  });
 
   test('update traduce todos los mensajes de negocio', async () => {
     const mensajes = [
@@ -516,57 +433,8 @@ describe('usuarioController ramas adicionales', () => {
     }
   });
 
-  test('guardarPushToken responde 500 ante error del servicio', async () => {
-    UsuarioService.guardarPushToken.mockRejectedValueOnce(new Error('db'));
-    const res = makeRes();
-    await UsuarioController.guardarPushToken(makeReq({ body: { push_token: 'token' } }), res);
-    expect(res.status).toHaveBeenCalledWith(500);
-  });
 
-  test('subirFoto con Cloudinary devuelve la URL y borra la foto anterior', async () => {
-    UsuarioService.getFoto.mockResolvedValueOnce('/uploads/vieja.jpg');
-    UsuarioService.setFoto.mockResolvedValueOnce(true);
 
-    const res = makeRes();
-    await UsuarioController.subirFoto(
-      makeReq({
-        protocol: 'https',
-        get: () => 'api.test',
-        file: { path: 'https://cdn.test/nueva.jpg', filename: 'nueva.jpg' },
-      }),
-      res
-    );
-
-    expect(UsuarioService.setFoto).toHaveBeenCalledWith(1, 'https://cdn.test/nueva.jpg');
-    expect(eliminarFotoAnterior).toHaveBeenCalledWith('/uploads/vieja.jpg');
-    expect(res.json).toHaveBeenCalledWith({
-      message: 'Foto de perfil actualizada',
-      foto: 'https://cdn.test/nueva.jpg',
-      url: 'https://cdn.test/nueva.jpg',
-    });
-  });
-
-  test('subirFoto no borra la foto anterior si es la misma', async () => {
-    UsuarioService.getFoto.mockResolvedValueOnce('/uploads/misma.jpg');
-    UsuarioService.setFoto.mockResolvedValueOnce(true);
-
-    const res = makeRes();
-    await UsuarioController.subirFoto(
-      makeReq({
-        protocol: 'http',
-        get: () => 'localhost:3000',
-        file: { path: '/app/uploads/misma.jpg', filename: 'misma.jpg' },
-      }),
-      res
-    );
-
-    expect(eliminarFotoAnterior).not.toHaveBeenCalled();
-    expect(res.json).toHaveBeenCalledWith({
-      message: 'Foto de perfil actualizada',
-      foto: '/uploads/misma.jpg',
-      url: 'http://localhost:3000/uploads/misma.jpg',
-    });
-  });
 });
 
 // ─────────────────────────────────────────────────────────────

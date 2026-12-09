@@ -133,6 +133,10 @@ describe('cicloModel', () => {
     });
     expect(id).toBe(10);
     expect(conn.beginTransaction).toHaveBeenCalled();
+    expect(conn.query.mock.calls[0][0]).toContain(
+      'UPDATE CICLO SET activo = 0 WHERE id_usuario = ? AND activo = 1'
+    );
+    expect(conn.query.mock.calls[1][0]).toContain('VALUES (?,?,?,1,?,?,?,?,?,?)');
     expect(conn.commit).toHaveBeenCalled();
     expect(conn.release).toHaveBeenCalled();
   });

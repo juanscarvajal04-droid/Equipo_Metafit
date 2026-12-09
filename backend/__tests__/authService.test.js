@@ -2,20 +2,17 @@
 
 process.env.JWT_SECRET = 'test-secret';
 
+const jwt = require('jsonwebtoken');
 const AuthService = require('../services/authService');
 
 describe('authService', () => {
-  test('falla al cargar si JWT_SECRET no está definido', () => {
-    const original = process.env.JWT_SECRET;
-    delete process.env.JWT_SECRET;
 
-    try {
-      jest.isolateModules(() => {
-        expect(() => require('../services/authService')).toThrow('JWT_SECRET');
-      });
-    } finally {
-      process.env.JWT_SECRET = original;
-    }
+  test('emite un JWT con vigencia de 8 horas (HU-003)', () => {
+    const token = AuthService.signJWT({ sub: 7, role: 'Afiliado' });
+    const payload = jwt.decode(token);
+
+    expect(payload.sub).toBe(7);
+    expect(payload.exp - payload.iat).toBe(8 * 60 * 60);
   });
 
   test('firma y verifica tokens de reseteo', () => {

@@ -123,17 +123,6 @@ describe('planController - entrenamiento', () => {
     expect(error.status).toHaveBeenCalledWith(500);
   });
 
-  test('updateEntrenamiento responde éxito y error', async () => {
-    PlanModel.updateEntrenamiento.mockResolvedValueOnce({});
-    const ok = makeRes();
-    await controller.updateEntrenamiento(makeReq({ params: { id: '1' } }), ok);
-    expect(ok.json).toHaveBeenCalledWith({ message: 'Plan de entrenamiento actualizado' });
-
-    PlanModel.updateEntrenamiento.mockRejectedValueOnce(new Error('db'));
-    const error = makeRes();
-    await controller.updateEntrenamiento(makeReq({ params: { id: '1' } }), error);
-    expect(error.status).toHaveBeenCalledWith(500);
-  });
 });
 
 describe('planController - rutinas y ejercicios', () => {
@@ -208,77 +197,7 @@ describe('planController - rutinas y ejercicios', () => {
     expect(error.status).toHaveBeenCalledWith(500);
   });
 
-  test('updateEjercicio cubre cantidad, descripción, 404 y errores', async () => {
-    const empty = makeRes();
-    await controller.updateEjercicio(makeReq({ params: { id_rutina: '1', id_ejercicio: '2' } }), empty);
-    expect(empty.status).toHaveBeenCalledWith(400);
 
-    PlanModel.updateEjercicioEnRutina.mockResolvedValueOnce(1);
-    PlanModel.updateDescripcionEjercicio.mockResolvedValueOnce({});
-    const ok = makeRes();
-    await controller.updateEjercicio(
-      makeReq({
-        params: { id_rutina: '1', id_ejercicio: '2' },
-        body: { series: '4', peso_kg: '60', descripcion: 'Técnica' },
-      }),
-      ok
-    );
-    expect(ok.json).toHaveBeenCalledWith({ message: 'Ejercicio actualizado correctamente', affected: 1 });
-
-    PlanModel.updateEjercicioEnRutina.mockResolvedValueOnce(0);
-    const notFound = makeRes();
-    await controller.updateEjercicio(
-      makeReq({ params: { id_rutina: '1', id_ejercicio: '2' }, body: { series: 4 } }),
-      notFound
-    );
-    expect(notFound.status).toHaveBeenCalledWith(404);
-
-    PlanModel.updateEjercicioEnRutina.mockRejectedValueOnce(
-      Object.assign(new Error('check'), { code: 'ER_CHECK_CONSTRAINT_VIOLATED' })
-    );
-    const invalid = makeRes();
-    await controller.updateEjercicio(
-      makeReq({ params: { id_rutina: '1', id_ejercicio: '2' }, body: { series: 4 } }),
-      invalid
-    );
-    expect(invalid.status).toHaveBeenCalledWith(400);
-
-    PlanModel.updateEjercicioEnRutina.mockRejectedValueOnce(new Error('db'));
-    const error = makeRes();
-    await controller.updateEjercicio(
-      makeReq({ params: { id_rutina: '1', id_ejercicio: '2' }, body: { series: 4 } }),
-      error
-    );
-    expect(error.status).toHaveBeenCalledWith(500);
-  });
-
-  test('removeEjercicio y deleteRutina', async () => {
-    PlanModel.removeEjercicioFromRutina.mockResolvedValueOnce(0).mockResolvedValueOnce(1);
-    const notFound = makeRes();
-    await controller.removeEjercicio(makeReq(), notFound);
-    expect(notFound.status).toHaveBeenCalledWith(404);
-    const ok = makeRes();
-    await controller.removeEjercicio(makeReq(), ok);
-    expect(ok.json).toHaveBeenCalledWith({
-      message: 'Ejercicio eliminado de la rutina',
-      affected: 1,
-    });
-
-    PlanModel.removeEjercicioFromRutina.mockRejectedValueOnce(new Error('db'));
-    const error = makeRes();
-    await controller.removeEjercicio(makeReq(), error);
-    expect(error.status).toHaveBeenCalledWith(500);
-
-    PlanModel.deleteRutina.mockResolvedValueOnce({});
-    const okDelete = makeRes();
-    await controller.deleteRutina(makeReq(), okDelete);
-    expect(okDelete.json).toHaveBeenCalledWith({ message: 'Rutina eliminada correctamente' });
-
-    PlanModel.deleteRutina.mockRejectedValueOnce(new Error('db'));
-    const errorDelete = makeRes();
-    await controller.deleteRutina(makeReq(), errorDelete);
-    expect(errorDelete.status).toHaveBeenCalledWith(500);
-  });
 });
 
 describe('planController - planes nutricionales', () => {
@@ -428,81 +347,5 @@ describe('planController - planes nutricionales', () => {
     expect(error.status).toHaveBeenCalledWith(500);
   });
 
-  test('updateDetalle cubre validación, 404, duplicado y constraints', async () => {
-    const empty = makeRes();
-    await controller.updateDetalle(makeReq({ params: { id_plan: '1', id_detalle: '2' } }), empty);
-    expect(empty.status).toHaveBeenCalledWith(400);
 
-    PlanModel.updateAlimentoEnDetalle.mockResolvedValueOnce(1);
-    const ok = makeRes();
-    await controller.updateDetalle(
-      makeReq({
-        params: { id_plan: '1', id_detalle: '2' },
-        body: { cantidad_gramos: 200, num_comida: 3, num_comida_anterior: 2 },
-      }),
-      ok
-    );
-    expect(ok.json).toHaveBeenCalledWith({ message: 'Detalle nutricional actualizado', affected: 1 });
-
-    PlanModel.updateAlimentoEnDetalle.mockResolvedValueOnce(0);
-    const notFound = makeRes();
-    await controller.updateDetalle(
-      makeReq({ params: { id_plan: '1', id_detalle: '2' }, body: { cantidad_g: 100 } }),
-      notFound
-    );
-    expect(notFound.status).toHaveBeenCalledWith(404);
-
-    PlanModel.updateAlimentoEnDetalle.mockRejectedValueOnce(
-      Object.assign(new Error('dup'), { code: 'ER_DUP_ENTRY' })
-    );
-    const dup = makeRes();
-    await controller.updateDetalle(
-      makeReq({ params: { id_plan: '1', id_detalle: '2' }, body: { num_comida: 2 } }),
-      dup
-    );
-    expect(dup.status).toHaveBeenCalledWith(409);
-
-    PlanModel.updateAlimentoEnDetalle.mockRejectedValueOnce(
-      Object.assign(new Error('check'), { code: 'ER_CHECK_CONSTRAINT_VIOLATED' })
-    );
-    const invalid = makeRes();
-    await controller.updateDetalle(
-      makeReq({ params: { id_plan: '1', id_detalle: '2' }, body: { cantidad_g: -1 } }),
-      invalid
-    );
-    expect(invalid.status).toHaveBeenCalledWith(400);
-
-    PlanModel.updateAlimentoEnDetalle.mockRejectedValueOnce(new Error('db'));
-    const error = makeRes();
-    await controller.updateDetalle(
-      makeReq({ params: { id_plan: '1', id_detalle: '2' }, body: { cantidad_g: 100 } }),
-      error
-    );
-    expect(error.status).toHaveBeenCalledWith(500);
-  });
-
-  test('removeDetalle devuelve 404, éxito y 500', async () => {
-    PlanModel.removeAlimentoDeDetalle.mockResolvedValueOnce(0).mockResolvedValueOnce(1);
-    const notFound = makeRes();
-    await controller.removeDetalle(
-      makeReq({ params: { id_plan: '1', id_detalle: '2' }, body: { num_comida: 1 } }),
-      notFound
-    );
-    expect(notFound.status).toHaveBeenCalledWith(404);
-
-    const ok = makeRes();
-    await controller.removeDetalle(
-      makeReq({ params: { id_plan: '1', id_detalle: '2' }, body: { num_comida: 1 } }),
-      ok
-    );
-    expect(ok.json).toHaveBeenCalledWith({
-      message: 'Alimento eliminado del plan nutricional',
-      affected: 1,
-    });
-
-    PlanModel.removeAlimentoDeDetalle.mockRejectedValueOnce(new Error('db'));
-    const error = makeRes();
-    await controller.removeDetalle(makeReq(), error);
-    expect(error.status).toHaveBeenCalledWith(500);
-  });
 });

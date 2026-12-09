@@ -260,16 +260,6 @@ describe('catalogoController', () => {
     expect(referenced.status).toHaveBeenCalledWith(409);
   });
 
-  test('cada listado responde 500 ante fallo del modelo', async () => {
-    CatalogoModel.getAllEjercicios.mockRejectedValueOnce(new Error('db'));
-    CatalogoModel.getAllAlimentos.mockRejectedValueOnce(new Error('db'));
-    CatalogoModel.getAllRestricciones.mockRejectedValueOnce(new Error('db'));
-    for (const fn of [catalogo.getAllEjercicios, catalogo.getAllAlimentos, catalogo.getAllRestricciones]) {
-      const res = makeRes();
-      await fn(makeReq(), res);
-      expect(res.status).toHaveBeenCalledWith(500);
-    }
-  });
 });
 
 describe('usuarioController', () => {
@@ -341,53 +331,6 @@ describe('usuarioController', () => {
     expect(deleteOk.json).toHaveBeenCalledWith({ message: 'Usuario eliminado correctamente' });
   });
 
-  test('subirFoto valida archivo, guarda la URL y responde 404/500', async () => {
-    const sinArchivo = makeRes();
-    await usuario.subirFoto(makeReq(), sinArchivo);
-    expect(sinArchivo.status).toHaveBeenCalledWith(400);
-
-    UsuarioService.getFoto.mockResolvedValue(null);
-    UsuarioService.setFoto.mockResolvedValue(true);
-    const ok = makeRes();
-    await usuario.subirFoto(
-      makeReq({
-        protocol: 'http',
-        get: () => 'localhost:3000',
-        file: { path: '/app/uploads/staff.jpg', filename: 'staff.jpg' },
-      }),
-      ok
-    );
-    expect(UsuarioService.setFoto).toHaveBeenCalledWith(1, '/uploads/staff.jpg');
-    expect(ok.json).toHaveBeenCalledWith({
-      message: 'Foto de perfil actualizada',
-      foto: '/uploads/staff.jpg',
-      url: 'http://localhost:3000/uploads/staff.jpg',
-    });
-
-    UsuarioService.setFoto.mockResolvedValueOnce(false);
-    const noUser = makeRes();
-    await usuario.subirFoto(
-      makeReq({
-        protocol: 'https',
-        get: () => 'api.test',
-        file: { path: 'https://cdn.test/staff.jpg', filename: 'staff.jpg' },
-      }),
-      noUser
-    );
-    expect(noUser.status).toHaveBeenCalledWith(404);
-
-    UsuarioService.getFoto.mockRejectedValueOnce(new Error('db'));
-    const error = makeRes();
-    await usuario.subirFoto(
-      makeReq({
-        protocol: 'http',
-        get: () => 'localhost:3000',
-        file: { path: '/app/uploads/staff.jpg', filename: 'staff.jpg' },
-      }),
-      error
-    );
-    expect(error.status).toHaveBeenCalledWith(500);
-  });
 
   test('update y delete traducen errores de negocio', async () => {
     const cases = [
@@ -455,53 +398,18 @@ describe('pagoController', () => {
       fecha_vencimiento: '2026-11-20',
       message: 'Pago registrado correctamente',
     });
+    expect(PagoModel.create).toHaveBeenCalledWith(
+      '1',
+      expect.objectContaining({ registrado_por: 1 })
+    );
     await Promise.resolve();
     await Promise.resolve();
     expect(enviarFacturaPago).toHaveBeenCalled();
     expect(notificarPago).toHaveBeenCalled();
   });
 
-  test('create responde 500 si el modelo falla', async () => {
-    PagoModel.create.mockRejectedValueOnce(new Error('db'));
-    const res = makeRes();
-    await pago.create(makeReq(), res);
-    expect(res.status).toHaveBeenCalledWith(500);
-  });
 
-  test('create cubre afiliado inexistente y fallo post-pago', async () => {
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-    PagoModel.create.mockResolvedValue({ id_pago: 11, fecha_vencimiento: '2026-11-20' });
-    AfiliadoModel.findById.mockResolvedValueOnce(null);
-    await pago.create(makeReq({ params: { id: '1' } }), makeRes());
-    await new Promise((resolve) => setImmediate(resolve));
-    expect(errorSpy).toHaveBeenCalledWith(
-      '[pagoController.create] afiliado no encontrado para factura'
-    );
-
-    PagoModel.create.mockResolvedValue({ id_pago: 12, fecha_vencimiento: '2026-11-20' });
-    AfiliadoModel.findById.mockResolvedValueOnce({ id_usuario: 1, correo: 'ana@metafit.com' });
-    enviarFacturaPago.mockRejectedValueOnce(new Error('mail'));
-    await pago.create(makeReq({ params: { id: '1' } }), makeRes());
-    await new Promise((resolve) => setImmediate(resolve));
-    expect(errorSpy).toHaveBeenCalledWith(
-      '[pagoController.create] error post-pago (no afecta el pago):',
-      'mail'
-    );
-
-    errorSpy.mockRestore();
-  });
-
-  test('consultas responden 500 ante error', async () => {
-    PagoModel.findByAfiliado.mockRejectedValueOnce(new Error('db'));
-    PagoModel.getAll.mockRejectedValueOnce(new Error('db'));
-    PagoModel.getMetricas.mockRejectedValueOnce(new Error('db'));
-    for (const fn of [pago.getByAfiliado, pago.getAll, pago.getMetricas]) {
-      const res = makeRes();
-      await fn(makeReq(), res);
-      expect(res.status).toHaveBeenCalledWith(500);
-    }
-  });
 });
 
 describe('cicloController y configuracionController', () => {

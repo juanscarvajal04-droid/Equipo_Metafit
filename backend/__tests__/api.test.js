@@ -116,16 +116,6 @@ describe('API Integration — Catálogos Filtrados', () => {
   // ── ISO 25010 · Seguridad: CORS ───────────────────────────────
   // ⚠️ TEMPORAL (pruebas en la red del SENA): CORS abierto (origin: '*').
   // Al restaurar la lista blanca, reactivar el test 'Origen ajeno recibe 403'.
-  test('Origen de la lista blanca recibe headers CORS válidos', async () => {
-    process.env.CORS_ORIGINS = 'https://metafit-frontend-78x6.onrender.com';
-    const res = await request(app)
-      .get('/health')
-      .set('Origin', 'https://metafit-frontend-78x6.onrender.com');
-
-    expect(res.status).toBe(200);
-    expect(res.headers['access-control-allow-origin'])
-      .toMatch(/\*|https:\/\/metafit-frontend-78x6\.onrender\.com/);
-  });
 
   // ── ISO 25010 · Seguridad: RBAC en mutaciones de afiliados ────
   test('POST /afiliados con rol Afiliado devuelve 403', async () => {

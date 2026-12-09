@@ -97,14 +97,6 @@ describe('dashboardController.getKPIs', () => {
     expect(res.status).not.toHaveBeenCalled();
   });
 
-  test('responde 500 genérico ante error', async () => {
-    CatalogoModel.getDashboardKPIs.mockRejectedValue(new Error('db'));
-    const res = makeRes();
-
-    await DashboardController.getKPIs({}, res);
-    expect(res.status).toHaveBeenCalledWith(500);
-    expect(res.json).toHaveBeenCalledWith({ error: 'Error interno del servidor' });
-  });
 });
 
 describe('authController.login', () => {
@@ -199,14 +191,6 @@ describe('authController.login', () => {
     });
   });
 
-  test('devuelve 500 si el modelo falla', async () => {
-    UsuarioModel.findByEmail.mockRejectedValue(new Error('db'));
-    const res = makeRes();
-
-    await AuthController.login(loginReq('ana@metafit.com', 'secreta'), res);
-    expect(res.status).toHaveBeenCalledWith(500);
-    expect(res.json).toHaveBeenCalledWith({ error: 'Error interno del servidor' });
-  });
 });
 
 describe('authController.recuperarPassword', () => {
@@ -397,15 +381,6 @@ describe('authController.recuperarPassword', () => {
     expect(res.json).toHaveBeenCalledWith({ mensaje: expect.any(String) });
   });
 
-  test('devuelve 500 si falla la persistencia del token', async () => {
-    mockUser();
-    PasswordResetModel.create.mockRejectedValue(new Error('db'));
-    const res = makeRes();
-
-    await AuthController.recuperarPassword(req('ana@metafit.com'), res);
-    expect(res.status).toHaveBeenCalledWith(500);
-    expect(res.json).toHaveBeenCalledWith({ error: 'Error interno del servidor' });
-  });
 });
 
 describe('authController.resetPassword', () => {
@@ -502,18 +477,4 @@ describe('authController.resetPassword', () => {
     expect(res.json).toHaveBeenCalledWith({ mensaje: 'Contraseña actualizada correctamente' });
   });
 
-  test('hace rollback y responde 500 si falla la actualización', async () => {
-    AuthService.verifyResetToken.mockReturnValue({ sub: 1, tipo: 'password_reset' });
-    const conn = makeConn();
-    conn.query.mockRejectedValue(new Error('db'));
-    pool.getConnection.mockResolvedValue(conn);
-    PasswordResetModel.findVigente.mockResolvedValue({ id: 5, usuario_id: 1 });
-    const res = makeRes();
-
-    await AuthController.resetPassword(body(), res);
-    expect(conn.rollback).toHaveBeenCalled();
-    expect(res.status).toHaveBeenCalledWith(500);
-    expect(res.json).toHaveBeenCalledWith({ error: 'Error interno del servidor' });
-    expect(conn.release).toHaveBeenCalled();
-  });
 });

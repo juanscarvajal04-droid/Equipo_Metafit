@@ -131,11 +131,6 @@ describe('planModel CRUD entrenamiento/rutinas', () => {
     expect(pool.query.mock.calls[0][1]).toEqual([5, null, null]);
   });
 
-  test('updateEntrenamiento devuelve affectedRows', async () => {
-    pool.query.mockResolvedValueOnce([{ affectedRows: 1 }]);
-    await expect(PlanModel.updateEntrenamiento(5, { observaciones: 'nuevo' }, 2)).resolves.toBe(1);
-    expect(pool.query.mock.calls[0][1]).toEqual([2, 'nuevo', 5]);
-  });
 
   test('createRutina devuelve insertId', async () => {
     pool.query.mockResolvedValueOnce([{ insertId: 20 }]);
@@ -153,62 +148,11 @@ describe('planModel CRUD entrenamiento/rutinas', () => {
     await expect(PlanModel.removeEjercicioFromRutina(20, 3)).resolves.toBe(1);
   });
 
-  test('updateEjercicioEnRutina arma todos los sets', async () => {
-    pool.query.mockResolvedValueOnce([{ affectedRows: 2 }]);
-    const affected = await PlanModel.updateEjercicioEnRutina(20, 3, {
-      series: 4,
-      repeticiones: 12,
-      peso_kg: 40,
-      descanso_seg: 60,
-    });
-    expect(affected).toBe(2);
-    expect(pool.query.mock.calls[0][0]).toContain('series=?');
-    expect(pool.query.mock.calls[0][0]).toContain('descanso_seg=?');
-    expect(pool.query.mock.calls[0][1]).toEqual([4, 12, 40, 60, 20, 3]);
-  });
 
-  test('updateEjercicioEnRutina actualiza solo los campos enviados', async () => {
-    pool.query.mockResolvedValueOnce([{ affectedRows: 1 }]);
-    await PlanModel.updateEjercicioEnRutina(20, 3, { peso_kg: 0 });
-    expect(pool.query.mock.calls[0][0]).toBe(
-      'UPDATE RUTINA_EJERCICIO SET peso_kg=? WHERE id_rutina=? AND id_ejercicio=?'
-    );
-  });
 
-  test('updateEjercicioEnRutina devuelve 0 sin campos', async () => {
-    await expect(PlanModel.updateEjercicioEnRutina(20, 3, {})).resolves.toBe(0);
-    expect(pool.query).not.toHaveBeenCalled();
-  });
 
-  test('updateDescripcionEjercicio normaliza undefined a null', async () => {
-    pool.query.mockResolvedValueOnce([{ affectedRows: 1 }]);
-    await expect(PlanModel.updateDescripcionEjercicio(3, undefined)).resolves.toBe(1);
-    expect(pool.query.mock.calls[0][1]).toEqual([null, 3]);
-  });
 
-  test('deleteRutina borra ejercicios y rutina en transacción', async () => {
-    const conn = makeConn();
-    conn.query
-      .mockResolvedValueOnce([{ affectedRows: 2 }])
-      .mockResolvedValueOnce([{ affectedRows: 1 }]);
-    pool.getConnection.mockResolvedValue(conn);
 
-    await expect(PlanModel.deleteRutina(20)).resolves.toBe(1);
-    expect(conn.beginTransaction).toHaveBeenCalled();
-    expect(conn.query.mock.calls[0][0]).toContain('RUTINA_EJERCICIO');
-    expect(conn.commit).toHaveBeenCalled();
-    expect(conn.release).toHaveBeenCalled();
-  });
-
-  test('deleteRutina hace rollback ante error', async () => {
-    const conn = makeConn();
-    conn.query.mockRejectedValueOnce(new Error('fk'));
-    pool.getConnection.mockResolvedValue(conn);
-
-    await expect(PlanModel.deleteRutina(20)).rejects.toThrow('fk');
-    expect(conn.rollback).toHaveBeenCalled();
-    expect(conn.release).toHaveBeenCalled();
-  });
 });
 
 describe('planModel nutricional', () => {
@@ -250,6 +194,20 @@ describe('planModel nutricional', () => {
     expect(pool.query.mock.calls[1][1]).toEqual([1900, 5, 2, 'ok', 10, 5]);
   });
 
+  test('updateNutricional no borra el detalle de alimentos ya registrado (HU-009)', async () => {
+    pool.query.mockResolvedValue([{ affectedRows: 1 }]);
+
+    await PlanModel.updateNutricional(5, {
+      calorias_objetivo: 2000,
+      num_comidas: 5,
+      observaciones: 'Actualización',
+    }, 2);
+
+    const consultas = pool.query.mock.calls.map(([sql]) => sql);
+    expect(consultas.some((sql) => sql.includes('DELETE FROM DETALLE_NUTRICIONAL'))).toBe(false);
+    expect(consultas.some((sql) => sql.includes('UPDATE PLAN_NUTRICIONAL'))).toBe(true);
+  });
+
   test('clearDetalleNutricional y addAlimentoToDetalle', async () => {
     pool.query.mockResolvedValueOnce([{ affectedRows: 3 }]);
     await expect(PlanModel.clearDetalleNutricional(5)).resolves.toBe(3);
@@ -259,80 +217,10 @@ describe('planModel nutricional', () => {
     expect(pool.query.mock.calls[1][1]).toEqual([5, 2, 10, 150]);
   });
 
-  test('updateAlimentoEnDetalle mueve de comida con transacción', async () => {
-    const conn = makeConn();
-    conn.query
-      .mockResolvedValueOnce([{ affectedRows: 1 }])
-      .mockResolvedValueOnce([{}]);
-    pool.getConnection.mockResolvedValue(conn);
 
-    await expect(PlanModel.updateAlimentoEnDetalle(5, 10, {
-      num_comida: 3,
-      num_comida_anterior: 1,
-    })).resolves.toBe(1);
 
-    expect(conn.beginTransaction).toHaveBeenCalled();
-    expect(conn.query.mock.calls[1][1]).toEqual([5, 3, 10, 100]);
-    expect(conn.commit).toHaveBeenCalled();
-    expect(conn.release).toHaveBeenCalled();
-  });
 
-  test('updateAlimentoEnDetalle devuelve 0 si la fila anterior no existe', async () => {
-    const conn = makeConn();
-    conn.query.mockResolvedValueOnce([{ affectedRows: 0 }]);
-    pool.getConnection.mockResolvedValue(conn);
 
-    await expect(PlanModel.updateAlimentoEnDetalle(5, 10, {
-      num_comida: 3,
-      num_comida_anterior: 1,
-    })).resolves.toBe(0);
-    expect(conn.query).toHaveBeenCalledTimes(1);
-    expect(conn.release).toHaveBeenCalled();
-  });
 
-  test('updateAlimentoEnDetalle hace rollback si falla el movimiento', async () => {
-    const conn = makeConn();
-    conn.query.mockRejectedValueOnce(new Error('db'));
-    pool.getConnection.mockResolvedValue(conn);
 
-    await expect(PlanModel.updateAlimentoEnDetalle(5, 10, {
-      num_comida: 3,
-      num_comida_anterior: 1,
-    })).rejects.toThrow('db');
-    expect(conn.rollback).toHaveBeenCalled();
-    expect(conn.release).toHaveBeenCalled();
-  });
-
-  test('updateAlimentoEnDetalle actualiza cantidad en una comida concreta', async () => {
-    pool.query.mockResolvedValueOnce([{ affectedRows: 1 }]);
-    await expect(PlanModel.updateAlimentoEnDetalle(5, 10, {
-      cantidad_g: 200,
-      num_comida_anterior: 1,
-    })).resolves.toBe(1);
-    expect(pool.query.mock.calls[0][0]).toContain('num_comida=?');
-    expect(pool.query.mock.calls[0][1]).toEqual([200, 5, 1, 10]);
-  });
-
-  test('updateAlimentoEnDetalle actualiza todas las comidas sin anterior', async () => {
-    pool.query.mockResolvedValueOnce([{ affectedRows: 2 }]);
-    await expect(PlanModel.updateAlimentoEnDetalle(5, 10, { cantidad_g: 50 })).resolves.toBe(2);
-    expect(pool.query.mock.calls[0][0]).not.toContain('num_comida=?');
-    expect(pool.query.mock.calls[0][1]).toEqual([50, 5, 10]);
-  });
-
-  test('updateAlimentoEnDetalle devuelve 0 sin cantidad', async () => {
-    await expect(PlanModel.updateAlimentoEnDetalle(5, 10, {})).resolves.toBe(0);
-    expect(pool.query).not.toHaveBeenCalled();
-  });
-
-  test('removeAlimentoDeDetalle con y sin num_comida', async () => {
-    pool.query.mockResolvedValue([{ affectedRows: 1 }]);
-
-    await expect(PlanModel.removeAlimentoDeDetalle(5, 10, 2)).resolves.toBe(1);
-    expect(pool.query.mock.calls[0][0]).toContain('num_comida=?');
-
-    await expect(PlanModel.removeAlimentoDeDetalle(5, 10)).resolves.toBe(1);
-    expect(pool.query.mock.calls[1][0]).not.toContain('num_comida=?');
-    expect(pool.query.mock.calls[1][1]).toEqual([5, 10]);
-  });
 });

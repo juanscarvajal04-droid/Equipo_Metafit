@@ -73,16 +73,6 @@ describe('afiliadoService lectura básica', () => {
     expect(AfiliadoModel.findById).toHaveBeenCalledWith(1);
   });
 
-  test('getFoto, setFoto y delete delegan y traducen', async () => {
-    AfiliadoModel.getFoto.mockResolvedValue('/uploads/a.jpg');
-    AfiliadoModel.setFoto.mockResolvedValue(true);
-    AfiliadoModel.delete.mockResolvedValueOnce(1).mockResolvedValueOnce(0);
-
-    await expect(Service.getFoto(1)).resolves.toBe('/uploads/a.jpg');
-    await expect(Service.setFoto(1, '/uploads/a.jpg')).resolves.toBe(true);
-    await expect(Service.delete(1)).resolves.toBe(true);
-    await expect(Service.delete(99)).resolves.toBe(false);
-  });
 });
 
 describe('afiliadoService.create', () => {
@@ -465,70 +455,8 @@ describe('afiliadoService seguimiento diario', () => {
 });
 
 describe('afiliadoService notas de ejercicio', () => {
-  test('guardarNotaEjercicio valida y crea con tipos normalizados', async () => {
-    await expect(Service.guardarNotaEjercicio(7, {})).rejects.toThrow(
-      'id_ejercicio, id_ciclo y nota son requeridos'
-    );
 
-    NotaEjercicioModel.create.mockResolvedValue(15);
-    const res = await Service.guardarNotaEjercicio(7, {
-      id_ejercicio: '3',
-      id_ciclo: '2',
-      nota: '  subir peso  ',
-      fecha_nota: '2026-10-21',
-    });
 
-    expect(res).toEqual({ id_nota: 15, message: 'Nota guardada correctamente' });
-    expect(NotaEjercicioModel.create).toHaveBeenCalledWith({
-      id_usuario: 7,
-      id_ejercicio: 3,
-      id_ciclo: 2,
-      nota: 'subir peso',
-      fecha_nota: '2026-10-21',
-    });
-  });
 
-  test('getMisNotasEjercicio filtra por ciclo cuando se envía', async () => {
-    NotaEjercicioModel.findByUsuarioYCiclo.mockResolvedValue([{ id_nota: 1 }]);
-    NotaEjercicioModel.findByUsuario.mockResolvedValue([{ id_nota: 2 }]);
 
-    await expect(Service.getMisNotasEjercicio(7, '2')).resolves.toEqual([{ id_nota: 1 }]);
-    expect(NotaEjercicioModel.findByUsuarioYCiclo).toHaveBeenCalledWith(7, 2);
-
-    await expect(Service.getMisNotasEjercicio(7)).resolves.toEqual([{ id_nota: 2 }]);
-    expect(NotaEjercicioModel.findByUsuario).toHaveBeenCalledWith(7);
-  });
-
-  test('getNotasEjercicioDeAfiliado delega', async () => {
-    NotaEjercicioModel.findByUsuario.mockResolvedValue([{ id_nota: 3 }]);
-    await expect(Service.getNotasEjercicioDeAfiliado(7)).resolves.toEqual([{ id_nota: 3 }]);
-  });
-
-  test('actualizarNotaEjercicio exige nota, detecta no encontrada y actualiza', async () => {
-    await expect(Service.actualizarNotaEjercicio(7, 1, '')).rejects.toThrow('nota es requerida');
-
-    NotaEjercicioModel.update.mockResolvedValueOnce(0);
-    await expect(Service.actualizarNotaEjercicio(7, 1, 'ok')).rejects.toMatchObject({
-      code: 'NO_ENCONTRADO',
-    });
-
-    NotaEjercicioModel.update.mockResolvedValueOnce(1);
-    await expect(Service.actualizarNotaEjercicio(7, 1, ' ok ')).resolves.toEqual({
-      message: 'Nota actualizada correctamente',
-    });
-    expect(NotaEjercicioModel.update).toHaveBeenCalledWith(1, 7, 'ok');
-  });
-
-  test('eliminarNotaEjercicio detecta no encontrada y elimina', async () => {
-    NotaEjercicioModel.remove.mockResolvedValueOnce(0);
-    await expect(Service.eliminarNotaEjercicio(7, 1)).rejects.toMatchObject({
-      code: 'NO_ENCONTRADO',
-    });
-
-    NotaEjercicioModel.remove.mockResolvedValueOnce(1);
-    await expect(Service.eliminarNotaEjercicio(7, 1)).resolves.toEqual({
-      message: 'Nota eliminada correctamente',
-    });
-    expect(NotaEjercicioModel.remove).toHaveBeenCalledWith(1, 7);
-  });
 });

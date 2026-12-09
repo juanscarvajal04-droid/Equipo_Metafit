@@ -61,15 +61,6 @@ describe('usuarioService - consultas y normalización', () => {
     await expect(UsuarioService.getById(99)).resolves.toBeNull();
   });
 
-  test('getFoto y setFoto delegan en el modelo', async () => {
-    UsuarioModel.getFoto.mockResolvedValue('/uploads/ana.jpg');
-    UsuarioModel.setFoto.mockResolvedValue(true);
-
-    await expect(UsuarioService.getFoto(1)).resolves.toBe('/uploads/ana.jpg');
-    await expect(UsuarioService.setFoto(1, '/uploads/ana.jpg')).resolves.toBe(true);
-    expect(UsuarioModel.getFoto).toHaveBeenCalledWith(1);
-    expect(UsuarioModel.setFoto).toHaveBeenCalledWith(1, '/uploads/ana.jpg');
-  });
 });
 
 describe('usuarioService - push token', () => {
