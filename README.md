@@ -1,29 +1,88 @@
-# MetaFit
+# MetaFit — Documentación del proyecto
 
-**Sistema de gestión deportiva para Sport Gym Sede Santa Rosita**
+> **Rama `rama-documentacion`.**
+> Aquí vive toda la documentación de MetaFit: arquitectura, infraestructura,
+> manuales, auditorías, evidencias y material de sustentación.
+>
+> El código, la configuración de despliegue y los workflows viven en la rama
+> [`main`](https://github.com/juanscarvajal04-droid/Equipo_Metafit/tree/main).
 
-MetaFit es una aplicación full-stack para administrar la operación de un gimnasio: afiliados, ciclos de entrenamiento, rutinas, planes nutricionales, pagos, finanzas, restricciones médicas y progreso físico. El personal del gimnasio trabaja desde la web y los afiliados desde una app móvil Android.
-
-> **Este README está orientado a producción y evaluación.**
-> Si vas a desarrollar o ejecutar el proyecto en local, consulta [`README_DEV.md`](./README_DEV.md).
-
-[![Web](https://img.shields.io/badge/Web-producci%C3%B3n-e31c25?style=for-the-badge)](https://metafit-frontend-78x6.onrender.com)
-[![Swagger](https://img.shields.io/badge/Swagger-OpenAPI%203.0%20%7C%2093%20endpoints-85EA2D?style=for-the-badge&logo=swagger&logoColor=white)](https://132-145-203-32.sslip.io/api/api-docs/)
-[![APK](https://img.shields.io/badge/APK-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://metafit-frontend-78x6.onrender.com/app/metafit.apk)
-[![SonarQube](https://img.shields.io/badge/SonarQube-0%20issues-4E9BCD?style=for-the-badge&logo=sonarqube&logoColor=white)](#calidad-y-métricas)
+**MetaFit** es un sistema de gestión deportiva para Sport Gym Sede Santa Rosita:
+afiliados, ciclos de entrenamiento, rutinas, planes nutricionales, pagos,
+finanzas, restricciones médicas y progreso físico. El personal trabaja desde la
+web y los afiliados desde una app Android.
 
 ---
 
-## ¿Qué incluye?
+## Documento principal
 
-| Módulo | Para quién | Funcionalidad principal |
-|---|---|---|
-| Web de gestión | Administrador, Recepcionista y Entrenador | Dashboard, afiliados, ciclos, rutinas, dietas, pagos, finanzas, personal y restricciones |
-| App móvil | Afiliado | Perfil, rutina del día, dieta, progreso, registro de ejercicio, consumo de alimentos, agua y notas |
-| API REST | Web y móvil | 93 endpoints documentados con OpenAPI 3.0, autenticación JWT y control de acceso por rol |
-| Base de datos | Backend | Modelo relacional en 3FN con vistas para cálculos de IMC, calorías y seguimiento |
+| Documento | Qué encontrarás |
+|---|---|
+| **[Infraestructura y despliegue](./documentacion/INFRAESTRUCTURA_Y_DESPLIEGUE.md)** | Guía completa desde cero: arquitectura cloud, VCN, subnet, Security List, instancia A1.Flex, SSH, Ubuntu, GitHub, Docker Compose, Nginx, Let's Encrypt, n8n y troubleshooting |
 
-La web y la app móvil son **dos clientes del mismo backend**: lo que registra un entrenador en la web aparece en la app del afiliado y viceversa.
+> Si es tu primera vez en el proyecto, empieza por ese documento. Explica los
+> conceptos antes de ejecutar comandos y sirve como material de clase.
+
+---
+
+## Guías técnicas
+
+| Documento | Contenido |
+|---|---|
+| [`MANUAL_TECNICO.md`](./documentacion/MANUAL_TECNICO.md) | Arquitectura, endpoints, base de datos, seguridad y despliegue |
+| [`MANUAL_INGENIERIA_COMPLETO.md`](./documentacion/MANUAL_INGENIERIA_COMPLETO.md) | Visión integral de ingeniería del sistema |
+| [`manual_despliegue.md`](./documentacion/manual_despliegue.md) | Historia del despliegue y decisiones tomadas |
+| [`infraestructura_vps.md`](./documentacion/infraestructura_vps.md) | Referencia histórica de la infraestructura de la BD en Oracle |
+| [`n8n.md`](./documentacion/n8n.md) | Flujos de automatización, webhooks y credenciales |
+| [`entornos.md`](./documentacion/entornos.md) | Separación entre entorno local y producción |
+| [`seguridad.md`](./documentacion/seguridad.md) | Medidas de seguridad y rotación de credenciales |
+| [`DIAGRAMAS.md`](./documentacion/DIAGRAMAS.md) | Diagramas de arquitectura, componentes y flujos |
+| [`manual_apk_movil.md`](./documentacion/manual_apk_movil.md) | Generación, firma y publicación del APK |
+
+---
+
+## Uso del sistema
+
+| Documento | Contenido |
+|---|---|
+| [`MANUAL_USUARIO.md`](./documentacion/MANUAL_USUARIO.md) | Guías de uso por rol |
+| [`MANUAL_POSTMAN.md`](./documentacion/MANUAL_POSTMAN.md) | Pruebas de la API con colecciones Postman |
+| [`GUION_VIDEO_DEMO.md`](./documentacion/GUION_VIDEO_DEMO.md) | Guion para la demostración en video |
+| [`demo_sustentacion.md`](./documentacion/demo_sustentacion.md) | Guion y pasos para la sustentación |
+| [`PRESENTACION.md`](./documentacion/PRESENTACION.md) | Estructura de la presentación del proyecto |
+| [`flujos_completos_metafit.md`](./documentacion/flujos_completos_metafit.md) | Recorridos funcionales de punta a punta |
+
+---
+
+## Calidad, auditorías y evidencias
+
+| Documento | Contenido |
+|---|---|
+| [`QA_REPORT.md`](./documentacion/QA_REPORT.md) | Reporte de aseguramiento de calidad |
+| [`auditoria_iso_25010_FINAL.md`](./documentacion/auditoria_iso_25010_FINAL.md) | Auditoría con criterios ISO/IEC 25010 |
+| [`AUDITORIA_METAFIT.md`](./documentacion/AUDITORIA_METAFIT.md) | Auditoría general del proyecto |
+| [`auditoria_coherencia_hu.md`](./documentacion/auditoria_coherencia_hu.md) | Coherencia entre historias de usuario e implementación |
+| [`INFORME_ANALISIS_PERSISTENCIA_METAFIT.md`](./documentacion/INFORME_ANALISIS_PERSISTENCIA_METAFIT.md) | Análisis de persistencia de datos |
+| [`verificacion_final.md`](./documentacion/verificacion_final.md) | Verificación final de la entrega |
+| [`verificacion_persistencia.md`](./documentacion/verificacion_persistencia.md) | Evidencia de pruebas de persistencia |
+| [`UPTIME_ROBOT.md`](./documentacion/UPTIME_ROBOT.md) | Configuración de monitoreo |
+| [`evidencia/`](./documentacion/evidencia) | JSON, capturas y pruebas de las fases del proyecto |
+
+---
+
+## Vault de Obsidian
+
+| Documento | Contenido |
+|---|---|
+| [`brain/Home.md`](./documentacion/brain/Home.md) | Entrada al vault con documentación viva del proyecto |
+| [`brain/Arquitectura/`](./documentacion/brain/Arquitectura) | Backend, frontend, base de datos y diagrama general |
+| [`brain/Despliegue/Oracle/`](./documentacion/brain/Despliegue/Oracle) | Notas de la VPS y la arquitectura en Oracle |
+| [`brain/APIs/`](./documentacion/brain/APIs) | Detalle de los módulos de la API |
+| [`brain/Bugs y soluciones/`](./documentacion/brain/Bugs%20y%20soluciones) | Historial de bugs y lecciones aprendidas |
+
+> Algunas notas del vault conservan referencias históricas a Dokploy o a la
+> arquitectura anterior. Para la realidad actual, usa
+> [`INFRAESTRUCTURA_Y_DESPLIEGUE.md`](./documentacion/INFRAESTRUCTURA_Y_DESPLIEGUE.md).
 
 ---
 
@@ -31,150 +90,67 @@ La web y la app móvil son **dos clientes del mismo backend**: lo que registra u
 
 | Recurso | URL |
 |---|---|
-| 🌐 **Aplicación web (staff)** | https://metafit-frontend-78x6.onrender.com |
-| 🔌 **API REST (Oracle VPS)** | https://132-145-203-32.sslip.io/api |
-| 📖 **Swagger UI (93 endpoints)** | https://132-145-203-32.sslip.io/api/api-docs/ |
-| 📄 **Especificación OpenAPI en vivo** | https://132-145-203-32.sslip.io/api/api-docs.json |
-| ❤️ **Health check del backend** | https://132-145-203-32.sslip.io/api/health |
-| 📱 **Descarga del APK Android** | https://metafit-frontend-78x6.onrender.com/app/metafit.apk |
-| 💻 **Repositorio GitHub** | https://github.com/juanscarvajal04-droid/Equipo_Metafit |
-
-> La base de datos y n8n viven en la VPS de Oracle y no tienen panel público: se acceden por SSH o desde el propio backend. Las credenciales completas están en [`documentacion/seguridad.md`](./documentacion/seguridad.md).
->
-> Las notificaciones operativas se envían por **n8n + Telegram** y los correos transaccionales por **Brevo**. La UI de n8n solo se abre mediante un túnel SSH.
->
-> El frontend gratuito de Render puede tardar unos segundos en responder después de un periodo de inactividad.
+| Frontend | https://metafit-frontend-78x6.onrender.com |
+| API | https://132-145-203-32.sslip.io/api |
+| Swagger | https://132-145-203-32.sslip.io/api/api-docs/ |
+| Health check | https://132-145-203-32.sslip.io/api/health |
+| APK Android | https://metafit-frontend-78x6.onrender.com/app/metafit.apk |
+| Repositorio | https://github.com/juanscarvajal04-droid/Equipo_Metafit |
 
 ---
 
-## Arquitectura en la nube
+## Cómo trabajar con esta rama
 
-```text
-Usuarios web (staff) ──► Render: Frontend React + Vite ──┐
-                                                         ├──► Oracle VPS: API Node/Express
-App móvil (afiliados) ───────────────────────────────────┘         │
-                                                                   ├──► Oracle VPS: MariaDB 11 (Docker)
-                                                                   ├──► Oracle VPS: n8n ──► Telegram
-                                                                   ├──► Brevo: correo transaccional
-                                                                   └──► Cloudinary: fotos
+```bash
+# Traer la última documentación
+git fetch origin
+git switch rama-documentacion
+git pull --ff-only origin rama-documentacion
+
+# Editar un documento
+# (usa tu editor favorito)
+
+# Publicar cambios
+git add .
+git commit -m "docs: describir el cambio"
+git push origin rama-documentacion
 ```
 
-| Componente | Plataforma | Detalle |
-|---|---|---|
-| Frontend web | Render | React 19 + Vite 6, desplegado como sitio estático |
-| Backend / API | Oracle Cloud VPS | Node.js + Express en Docker; Nginx hace reverse proxy de `/api` |
-| Base de datos | Oracle Cloud VPS | MariaDB 11 en Docker, accesible solo en `127.0.0.1:3306` |
-| Automatizaciones | Oracle Cloud VPS | n8n en Docker; webhooks internos y notificaciones a Telegram |
-| Correo transaccional | Brevo | API HTTPS con fallback SMTP para recuperación de contraseña y avisos |
-| Imágenes | Cloudinary | Fotos de perfil y recursos; fallback local en desarrollo |
-| Proxy y TLS | Oracle Cloud VPS | Nginx + Let's Encrypt (certbot) |
-| CI/CD | GitHub Actions | Tests de backend, frontend y móvil + deploy automático del frontend a Render |
+Para volver al código:
 
-El backend, la base de datos y n8n corren con Docker Compose en la VPS de Oracle. Solo los puertos `22`, `80` y `443` están expuestos a Internet; la API se publica a través de Nginx en `https://132-145-203-32.sslip.io/api`.
+```bash
+git switch main
+git pull --ff-only origin main
+```
+
+> **Importante:** `main` ya no contiene la carpeta `documentacion/`. Su README
+> enlaza a esta rama. Si agregas documentación nueva, hazlo aquí para mantener
+> la separación entre código y documentación.
 
 ---
 
-## Calidad y métricas
+## Estructura de la rama
 
-| Indicador | Resultado |
-|---|---|
-| **SonarQube** | **0 issues** · Quality Gate `MetaFit`: **OK** |
-| **Cobertura backend** | **100.00%** · 2474/2474 líneas |
-| **Cobertura frontend web** | **99.45%** · 2509/2523 líneas |
-| **Cobertura app móvil** | **99.37%** · 944/950 líneas |
-| **Duplicación de código** | **0.9%** · 311 líneas |
-| **CI/CD** | GitHub Actions en verde: tests + build + deploy |
-| **Documentación de API** | 93/93 endpoints documentados en Swagger/OpenAPI 3.0 |
-
-Todas las suites de pruebas se ejecutan en cada push y el pipeline despliega automáticamente el frontend en Render cuando la rama `main` queda en verde. El backend, la base de datos y n8n se actualizan en la VPS de Oracle con Docker Compose.
-
----
-
-## Cómo usar la app
-
-### 1. Web de gestión (personal del gimnasio)
-
-1. Abre https://metafit-frontend-78x6.onrender.com
-2. Entra con una de las cuentas de prueba.
-3. Según el rol, verás el dashboard, afiliados, pagos, rutinas, dietas, finanzas o gestión de personal.
-
-### 2. App móvil (afiliados)
-
-1. Descarga el APK desde https://metafit-frontend-78x6.onrender.com/app/metafit.apk
-2. En Android, permite la instalación desde orígenes desconocidos si el sistema lo solicita.
-3. Instala **MetaFit**, ábrela e inicia sesión con la cuenta de afiliado.
-
-### Credenciales de prueba
-
-| Rol | Correo | Contraseña | Dónde entrar |
-|---|---|---|---|
-| **Administrador** | `carlos@metafit.com` | `Admin123!` | Web |
-| **Recepcionista** | `maria@metafit.com` | `Maria123!` | Web |
-| **Entrenador** | `laura@metafit.com` | `Laura123!` | Web |
-| **Afiliado** | `ana.lopez@example.com` | `Afiliado123!` | App móvil (o Expo web en local) |
-
-> También existe una segunda cuenta de entrenador: `andres@metafit.com` / `Andres123!`.
->
-> Estas cuentas son datos de demostración para la evaluación. No elimines registros ni cambies contraseñas durante la revisión.
-
-### Alcance por rol
-
-| Rol | Puede hacer |
-|---|---|
-| **Administrador** | Todo: dashboard, afiliados, ciclos, personal, pagos, finanzas, rutinas, dietas y restricciones |
-| **Recepcionista** | Gestionar afiliados, registrar pagos y administrar restricciones |
-| **Entrenador** | Crear y editar rutinas, dietas y restricciones; consultar afiliados y su progreso |
-| **Afiliado** | Ver su perfil, rutina, dieta y progreso; registrar ejercicio, alimentos, agua y notas |
+```text
+rama-documentacion/
+├── README.md                          ← este índice
+├── README_DEV.md                      ← guía de desarrollo (heredada de main)
+└── documentacion/
+    ├── INFRAESTRUCTURA_Y_DESPLIEGUE.md ← manual principal
+    ├── MANUAL_TECNICO.md
+    ├── MANUAL_USUARIO.md
+    ├── MANUAL_POSTMAN.md
+    ├── DIAGRAMAS.md
+    ├── seguridad.md
+    ├── n8n.md
+    ├── QA_REPORT.md
+    ├── evidencia/
+    └── brain/                         ← vault de Obsidian
+```
 
 ---
 
-## Tecnologías principales
+## Créditos
 
-| Capa | Tecnologías |
-|---|---|
-| Frontend web | React 19, Vite 6, React Router 7, Bootstrap 5, Chart.js, Axios, Storybook |
-| App móvil | Expo SDK 55, React Native 0.83, React Navigation, AsyncStorage, Axios |
-| Backend | Node.js 22, Express 4, MySQL2, JWT, bcrypt (12 rondas), Multer, Swagger |
-| Base de datos | MariaDB 11 en producción (Oracle VPS) · MariaDB 11 en local |
-| Notificaciones | n8n + Telegram (avisos operativos) · Brevo (correo transaccional) |
-| Infraestructura | Docker Compose, Render (frontend), Oracle Cloud VPS (backend, BD y n8n), Nginx + Let's Encrypt, Cloudinary, GitHub Actions |
-
----
-
-## Documentación
-
-### Desarrollo
-
-| Documento | Contenido |
-|---|---|
-| [`README_DEV.md`](./README_DEV.md) | Clonado, entorno local con Docker, tests, migraciones, variables de entorno y generación del APK |
-| [`backend/README.md`](./backend/README.md) | Arquitectura MVC + Services, scripts, migraciones y despliegue del backend |
-| [`frontend_web/README.md`](./frontend_web/README.md) | Stack, estructura de carpetas, comandos y build del frontend |
-| [`movil/README.md`](./movil/README.md) | Expo, ejecución web en `localhost:8081`, tests y compilación del APK |
-| [`database/README.md`](./database/README.md) | Orden de scripts SQL, convenciones y ejecución manual |
-
-### Producción y operación
-
-| Documento | Contenido |
-|---|---|
-| [`documentacion/MANUAL_TECNICO.md`](./documentacion/MANUAL_TECNICO.md) | Arquitectura, endpoints, base de datos, seguridad y despliegue |
-| [`documentacion/MANUAL_USUARIO.md`](./documentacion/MANUAL_USUARIO.md) | Guías de uso por rol |
-| [`documentacion/MANUAL_POSTMAN.md`](./documentacion/MANUAL_POSTMAN.md) | Pruebas de la API con las colecciones Postman |
-| [`documentacion/entornos.md`](./documentacion/entornos.md) | Separación entre entorno local y producción |
-| [`documentacion/infraestructura_vps.md`](./documentacion/infraestructura_vps.md) | Infraestructura del backend, la BD y n8n en Oracle Cloud VPS |
-| [`deploy/README.md`](./deploy/README.md) | Servicios Docker, Nginx, TLS y comandos de la VPS de Oracle |
-| [`documentacion/manual_apk_movil.md`](./documentacion/manual_apk_movil.md) | Generación, firma y publicación del APK |
-| [`documentacion/QA_REPORT.md`](./documentacion/QA_REPORT.md) | Reporte de aseguramiento de calidad |
-| [`documentacion/seguridad.md`](./documentacion/seguridad.md) | Medidas de seguridad y rotación de credenciales |
-| [`documentacion/DIAGRAMAS.md`](./documentacion/DIAGRAMAS.md) | Diagramas de arquitectura, componentes y flujos |
-| [`documentacion/brain/Home.md`](./documentacion/brain/Home.md) | Vault de Obsidian con documentación viva del proyecto |
-
----
-
-## Estado del proyecto
-
-Proyecto académico **finalizado y congelado** para entrega. La versión de producción mantiene los 93 endpoints documentados, las suites de pruebas en verde y el Quality Gate de SonarQube aprobado.
-
----
-
-*MetaFit · Sport Gym Sede Santa Rosita · Bogotá, Colombia*
+Proyecto académico de **MetaFit · Sport Gym Sede Santa Rosita · Bogotá, Colombia**.
+Documentación mantenida por el equipo de desarrollo.
