@@ -15,12 +15,14 @@
 | Métrica | Resultado |
 |---|---:|
 | Historias de Usuario analizadas | 15 |
-| Casos de prueba automatizados documentados | 71 |
-| Casos con evidencia PASS | 71 |
+| Casos de prueba automatizados documentados | 72 |
+| Casos con evidencia PASS | 72 |
 | Casos fallidos detectados en la documentación | 0 |
-| Criterios con cobertura parcial o pendiente | 24 |
+| Criterios con cobertura parcial o pendiente | 19 |
 | Requisitos no funcionales sin prueba automatizada directa | 10 |
 | Hallazgos de coherencia HU ↔ implementación/tests | 5 |
+
+> **Actualización 2026-12-09:** la TAREA 1 de alineación de tests cerró PEND-008 (vigencia JWT), PEND-009 (rate limit), PEND-015 (único ciclo activo), PEND-018 (detalle nutricional preservado) y PEND-021 (usuario que registra el pago). Se agregó el caso TC-072 y se reforzaron las assertions de TC-006, TC-031, TC-042 y TC-056.
 
 ### Cómo leer el estado
 
@@ -46,12 +48,13 @@
 | TC-003 | HU-003 | Bloqueo de login para cuentas Pendiente o Inactivo | `backend/__tests__/dashboardAuthController.test.js` | ✅ PASS |
 | TC-004 | HU-003 | Validación de correo, contraseña y formato en el login | `backend/__tests__/dashboardAuthController.test.js`<br>`movil/src/screens/__tests__/LoginScreen.test.js` | ✅ PASS |
 | TC-005 | HU-003 | Redirección al panel correspondiente según el rol, en web y móvil | `frontend_web/src/components/__tests__/HomeRedirect.test.jsx`<br>`frontend_web/src/__tests__/App.test.jsx`<br>`movil/src/navigation/__tests__/AppNavigator.test.jsx` | ✅ PASS |
-| TC-006 | HU-003 | Contraseña hasheada con bcrypt y JWT firmado con el secreto configurado | `backend/__tests__/authService.test.js`<br>`backend/__tests__/dashboardAuthController.test.js` | ✅ PASS |
+| TC-006 | HU-003 | Contraseña hasheada con bcrypt, JWT firmado con el secreto configurado y vigencia exacta de 8 horas | `backend/__tests__/authService.test.js`<br>`backend/__tests__/dashboardAuthController.test.js` | ✅ PASS |
 | TC-007 | HU-005 | Solicitud de recuperación y validación del correo electrónico | `backend/__tests__/dashboardAuthController.test.js`<br>`frontend_web/src/views/__tests__/RecuperarPassword.test.jsx`<br>`movil/src/screens/__tests__/RecuperarPasswordScreen.test.js` | ✅ PASS |
 | TC-008 | HU-005 | Envío del enlace de recuperación por Brevo o SMTP | `backend/__tests__/dashboardAuthController.test.js`<br>`backend/__tests__/correoService.test.js` | ✅ PASS |
 | TC-009 | HU-005 | Restablecimiento de contraseña con token válido y marcación de uso | `backend/__tests__/api.test.js`<br>`backend/__tests__/dashboardAuthController.test.js`<br>`frontend_web/src/views/__tests__/ResetPassword.test.jsx` | ✅ PASS |
 | TC-010 | HU-005 | Rechazo de token usado, inválido o expirado | `backend/__tests__/api.test.js`<br>`backend/__tests__/dashboardAuthController.test.js`<br>`frontend_web/src/views/__tests__/ResetPassword.test.jsx` | ✅ PASS |
 | TC-011 | HU-005 | Respuesta genérica anti-enumeración para correos existentes y no existentes | `backend/__tests__/api.test.js`<br>`backend/__tests__/dashboardAuthController.test.js` | ✅ PASS |
+| TC-072 | HU-003 | Rate limit de 10 intentos de login por IP cada 15 minutos y respuesta 429 al intento 11 | `backend/__tests__/rateLimit.test.js` | ✅ PASS |
 
 ### 👥 Gestión de usuarios internos — HU-001, HU-006
 
@@ -86,7 +89,7 @@
 
 | ID Caso | Historia de Usuario | Criterio | Archivo de Test | Estado |
 |---|---|---|---|---|
-| TC-031 | HU-007 | Creación de ciclo con objetivo, fechas, nivel y disponibilidad | `backend/__tests__/afiliadoServiceFull.test.js`<br>`backend/__tests__/afiliadoController.test.js` | ✅ PASS |
+| TC-031 | HU-007 | Creación de ciclo con objetivo, fechas, nivel y disponibilidad; cierre del ciclo anterior activo | `backend/__tests__/afiliadoServiceFull.test.js`<br>`backend/__tests__/afiliadoController.test.js`<br>`backend/__tests__/backendModels.test.js` | ✅ PASS |
 | TC-032 | HU-007 | Edición y eliminación de ciclos con traducción de errores | `backend/__tests__/backendControllers.test.js`<br>`frontend_web/src/views/__tests__/RutinasView.interacciones.test.jsx` | ✅ PASS |
 | TC-033 | HU-007 | Consulta del ciclo activo e historial desde el móvil | `movil/src/components/historial/__tests__/ResumenCiclo.test.jsx`<br>`movil/src/screens/__tests__/MiRutinaScreen.interacciones.test.js` | ✅ PASS |
 | TC-034 | HU-007 | Aislamiento de ciclos: el afiliado solo accede a los propios | `backend/__tests__/authMiddleware.test.js` | ✅ PASS |
@@ -97,7 +100,7 @@
 | TC-039 | HU-008 | Consulta de la rutina del día en el móvil | `movil/src/screens/__tests__/MiRutinaScreen.test.js`<br>`backend/__tests__/faseA.test.js` | ✅ PASS |
 | TC-040 | HU-008 | Marcación de ejercicios completados desde el móvil | `movil/src/screens/__tests__/MiRutinaScreen.interacciones.test.js` | ✅ PASS |
 | TC-041 | HU-009 | Creación de plan nutricional asociado a ciclo y push al afiliado | `backend/__tests__/planController.test.js`<br>`backend/__tests__/pushService.test.js` | ✅ PASS |
-| TC-042 | HU-009 | Alimentos y macronutrientes en el detalle del plan | `backend/__tests__/planController.test.js`<br>`backend/__tests__/planModel.test.js`<br>`frontend_web/src/views/__tests__/DietasView.test.jsx` | ✅ PASS |
+| TC-042 | HU-009 | Alimentos y macronutrientes en el detalle del plan; actualización sin perder el detalle existente | `backend/__tests__/planController.test.js`<br>`backend/__tests__/planModel.test.js`<br>`frontend_web/src/views/__tests__/DietasView.test.jsx` | ✅ PASS |
 | TC-043 | HU-009 | Filtrado de alimentos disponibles por restricciones | `backend/__tests__/catalogoModel.test.js`<br>`backend/__tests__/fase1.test.js`<br>`backend/__tests__/controllersExtra.test.js` | ✅ PASS |
 | TC-044 | HU-009 | Consulta de la dieta y registro de consumo desde el móvil | `movil/src/screens/__tests__/MiDietaScreen.test.js`<br>`backend/__tests__/fase1.test.js` | ✅ PASS |
 
@@ -121,7 +124,7 @@
 
 | ID Caso | Historia de Usuario | Criterio | Archivo de Test | Estado |
 |---|---|---|---|---|
-| TC-056 | HU-012 | Registro de pago de membresía con fecha, valor y factura | `backend/__tests__/backendControllers.test.js`<br>`frontend_web/src/views/__tests__/PagosView.test.jsx` | ✅ PASS |
+| TC-056 | HU-012 | Registro de pago de membresía con fecha, valor, usuario que lo registra y factura | `backend/__tests__/backendControllers.test.js`<br>`frontend_web/src/views/__tests__/PagosView.test.jsx` | ✅ PASS |
 | TC-057 | HU-012 | Historial de pagos por afiliado | `backend/__tests__/backendModels.test.js`<br>`backend/__tests__/backendControllers.test.js`<br>`frontend_web/src/views/__tests__/PagosView.test.jsx` | ✅ PASS |
 | TC-058 | HU-012 | Métricas financieras: ingresos por mes, por recepcionista y total | `backend/__tests__/backendModels.test.js`<br>`backend/__tests__/backendControllers.test.js`<br>`frontend_web/src/views/__tests__/FinanzasView.test.jsx` | ✅ PASS |
 | TC-059 | HU-012 | Configuración del precio de la membresía | `backend/__tests__/backendControllers.test.js`<br>`frontend_web/src/views/__tests__/AdminDashboard.test.jsx` | ✅ PASS |
@@ -151,7 +154,7 @@
 |---|---|---|
 | HU-001 — Registro de usuarios internos | TC-012, TC-013, TC-014, TC-015, TC-016, TC-017, TC-021 | ✅ Cubierta |
 | HU-002 — Registro completo de afiliado | TC-022, TC-023, TC-024, TC-025, TC-026 | ✅ Cubierta |
-| HU-003 — Iniciar sesión | TC-001, TC-002, TC-003, TC-004, TC-005, TC-006 | ✅ Cubierta |
+| HU-003 — Iniciar sesión | TC-001, TC-002, TC-003, TC-004, TC-005, TC-006, TC-072 | ✅ Cubierta |
 | HU-004 — Actualizar información del afiliado | TC-027, TC-028, TC-029, TC-030 | ✅ Cubierta |
 | HU-005 — Recuperar contraseña | TC-007, TC-008, TC-009, TC-010, TC-011 | ✅ Cubierta |
 | HU-006 — Gestionar el personal del gimnasio | TC-014, TC-016, TC-017, TC-018, TC-019, TC-020, TC-021 | ✅ Cubierta |
@@ -180,20 +183,15 @@ Los siguientes criterios no cuentan con un caso PASS directo. Se clasifican como
 | PEND-005 | HU-002 | Unicidad del correo en la creación del afiliado | La unicidad de correo se prueba en actualización de perfil, no en creación | 🟡 Parcial | Test de creación con correo duplicado |
 | PEND-006 | HU-002 | Peso inicial y porcentaje de grasa en el formulario de registro | El formulario de creación no incluye esos campos; el test de “todos los campos” no los cubre | 🔎 Hallazgo | Agregar campos al formulario o ajustar el alcance de la HU |
 | PEND-007 | HU-002 | Mensajes de error por campo en el registro de afiliado | La UI usa validación HTML5 y toasts generales; no hay test por campo | ⚠️ Pendiente | Agregar validaciones y tests por campo |
-| PEND-008 | HU-003 | Vigencia exacta de 8 horas del JWT | `EXPIRES_IN` tiene valor por defecto `8h`, pero el test no verifica el claim `exp` | 🟡 Parcial | Test que decodifique el JWT y valide la expiración |
-| PEND-009 | HU-003 | Rate limit de 10 intentos de login cada 15 minutos | El limitador existe en `server.js`, pero no hay test que provoque `429` | ⚠️ Pendiente | Test de integración con reintentos y verificación de `429` |
 | PEND-010 | HU-004 | Búsqueda del afiliado por correo electrónico | Solo se prueba el filtro por documento | 🟡 Parcial | Test de filtro por correo |
 | PEND-011 | HU-004 | Validación del `PATCH /afiliados/:id` realizado por staff | Las validaciones se prueban en `PATCH /afiliados/me`, no en la edición de staff | 🟡 Parcial | Test de integración del endpoint de staff |
 | PEND-012 | HU-004 | Marca de ajuste en el siguiente ciclo por cambios físicos | No se encontró implementación ni test de esta regla | ⚠️ Pendiente | Definir regla, implementarla y automatizarla |
 | PEND-013 | HU-004 | Preservación del historial de progreso al actualizar el afiliado | El update no toca la tabla de progreso, pero no hay assertion que lo confirme | ⚠️ Pendiente | Test que cree progreso, actualice afiliado y verifique que sigue intacto |
 | PEND-014 | HU-005 | Envío de correo de recuperación sin bloquear la respuesta | El controlador espera el envío; no hay prueba de latencia o no bloqueo | ⚠️ Pendiente | Test de tiempo o envío asíncrono con cola |
-| PEND-015 | HU-007 | Único ciclo activo al crear uno nuevo | El modelo desactiva ciclos anteriores en la transacción, pero el test no asserta ese `UPDATE` | 🟡 Parcial | Assert del cierre del ciclo anterior |
 | PEND-016 | HU-007 | Fechas de ciclos no solapadas | Solo se valida que `fecha_fin > fecha_inicio`; no se encontró validación de solapamiento | ⚠️ Pendiente | Implementar validación de intervalos y test |
 | PEND-017 | HU-008 / HU-009 | Caso negativo de exclusión por restricciones | Se prueba el endpoint positivo, pero no se asserta que un ejercicio/alimento restringido quede excluido | 🟡 Parcial | Test con restricción asignada y elemento excluido |
-| PEND-018 | HU-009 | Actualización del plan sin perder `DETALLE_NUTRICIONAL` | `updateNutricional` no borra el detalle, pero no hay test que lo verifique | 🟡 Parcial | Test de actualización con detalle previo y verificación posterior |
 | PEND-019 | HU-010 | Un registro por elemento y fecha | Agua usa upsert; ejercicios y consumos insertan filas nuevas | 🟡 Parcial | Definir regla de unicidad y test de duplicados |
 | PEND-020 | HU-011 | Solo staff registra progreso; afiliado consulta lo propio | Los middlewares están probados, pero no hay integración del `POST` de progreso | 🟡 Parcial | Test de integración RBAC sobre el endpoint de registro |
-| PEND-021 | HU-012 | El pago guarda el usuario que lo registró | El controlador pasa `req.user.sub`, pero el test no asserta `registrado_por` | 🟡 Parcial | Assert del parámetro en el modelo |
 | PEND-022 | HU-012 | Solo el Administrador configura el precio | El guard de ruta no se prueba en integración | 🟡 Parcial | Test 401/403/200 sobre la ruta de configuración |
 | PEND-023 | HU-013 | Solo el Administrador accede al dashboard | El middleware está probado, pero no la ruta completa | 🟡 Parcial | Test de integración del dashboard |
 | PEND-024 | HU-015 | Cada usuario consulta solo sus notificaciones | La implementación es por rol, no por usuario individual | 🟡 Parcial | Definir alcance y test de aislamiento |
@@ -238,7 +236,7 @@ Los siguientes criterios no cuentan con un caso PASS directo. Se clasifican como
 
 ## 7. Conclusión
 
-La suite automatizada cubre las 15 Historias de Usuario y permite trazar **71 casos PASS** a tests concretos de backend, frontend web y móvil. La cobertura es sólida en flujos funcionales principales: autenticación, recuperación de contraseña, gestión de personal y afiliados, ciclos, planes, seguimiento, pagos, dashboard, catálogos y notificaciones.
+La suite automatizada cubre las 15 Historias de Usuario y permite trazar **72 casos PASS** a tests concretos de backend, frontend web y móvil. La cobertura es sólida en flujos funcionales principales: autenticación, recuperación de contraseña, gestión de personal y afiliados, ciclos, planes, seguimiento, pagos, dashboard, catálogos y notificaciones.
 
 Las brechas se concentran en:
 
@@ -247,7 +245,7 @@ Las brechas se concentran en:
 - Validaciones de integración RBAC sobre rutas completas.
 - Reglas de negocio no evidenciadas en tests: solapamiento de ciclos, marca de ajuste físico y aislamiento de notificaciones por usuario.
 
-Ninguno de estos puntos invalida los 71 casos PASS; delimitan el alcance de la evidencia y definen el trabajo pendiente para considerar la cobertura de criterios como completa.
+Ninguno de estos puntos invalida los 72 casos PASS; delimitan el alcance de la evidencia y definen el trabajo pendiente para considerar la cobertura de criterios como completa.
 
 ---
 
