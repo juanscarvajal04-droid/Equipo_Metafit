@@ -1,0 +1,120 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="metaFit-deployment" name="Despliegue MetaFit">
+    <mxGraphModel dx="2169" dy="706" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" value="Diagrama de despliegue -Metafit" vertex="1">
+          <mxGeometry height="34" width="600" x="480" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" style="shape=cube;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="«device»&lt;br&gt;&lt;b&gt;Navegador web&lt;/b&gt;&lt;br&gt;Staff del gimnasio" vertex="1">
+          <mxGeometry height="100" width="240" x="50" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="android" parent="1" style="shape=cube;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="«device»&lt;br&gt;&lt;b&gt;App movil Android&lt;/b&gt;&lt;br&gt;Afiliados (APK)" vertex="1">
+          <mxGeometry height="100" width="240" x="50" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="render" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#f5f5f5;strokeColor=#999999;verticalAlign=top;align=center;fontSize=13;spacingTop=6;" value="«node» &lt;b&gt;Render (cloud)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="170" width="300" x="330" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="frontend" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" value="«artifact»&lt;br&gt;&lt;b&gt;Frontend Web&lt;/b&gt;&lt;br&gt;React + Vite&lt;br&gt;metafit-frontend-78x6" vertex="1">
+          <mxGeometry height="90" width="240" x="360" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="vps" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=center;fontSize=13;spacingTop=6;fontColor=#333333;" value="«node» &lt;b&gt;Oracle Cloud VPS&lt;/b&gt;&amp;nbsp;-132.145.203.32- Docker Compose" vertex="1">
+          <mxGeometry height="640" width="610" x="700" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="nginx" parent="1" style="shape=cube;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="«node»&lt;br&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;Nginx&lt;/b&gt;&lt;br&gt;Proxy inverso + TLS&lt;/div&gt;&lt;div&gt;api/unploads/health&lt;br&gt;:80 / :443&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="240" x="780" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="backend" parent="1" style="shape=cube;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="«node»&lt;br&gt;&lt;b&gt;Backend API&lt;/b&gt;&lt;br&gt;Node.js + Express&lt;br&gt;:3001&amp;nbsp; JWT -" vertex="1">
+          <mxGeometry height="100" width="240" x="780" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="mariadb" parent="1" style="shape=cube;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="«node»&lt;br&gt;&lt;b&gt;MariaDB 11&lt;/b&gt;&lt;br&gt;Base de datos &quot;metafit&quot;&lt;br&gt;127.0.0.1:3306" vertex="1">
+          <mxGeometry height="100" width="240" x="780" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="n8n" parent="1" style="shape=cube;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="«node»&lt;br&gt;&lt;b&gt;n8n&lt;/b&gt;&lt;br&gt;Automatizacion&lt;br&gt;:5678" vertex="1">
+          <mxGeometry height="100" width="180" x="1070" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="volumes" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" value="«artifact» &lt;b&gt;Volumenes Docker:&lt;/b&gt; metafit_db_data, metafit_uploads, n8n_data" vertex="1">
+          <mxGeometry height="70" width="470" x="740" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="brevo" parent="1" style="shape=cube;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="«external»&lt;br&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;Brevo&lt;/b&gt;&lt;br&gt;Correo transaccional&lt;br&gt;API HTTPS / SMTP 587&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="1350" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudinary" parent="1" style="shape=cube;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="«external»&lt;br&gt;&lt;b&gt;Cloudinary&lt;/b&gt;&lt;br&gt;Fotos de perfil (CDN)" vertex="1">
+          <mxGeometry height="90" width="220" x="1350" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="telegram" parent="1" style="shape=cube;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="«external»&lt;br&gt;&lt;b&gt;Telegram&lt;/b&gt;&lt;br&gt;Notificaciones (Bot API)" vertex="1">
+          <mxGeometry height="90" width="220" x="1350" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="browser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=1;fontSize=11;strokeColor=#666666;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="frontend" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="android" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=1;fontSize=11;strokeColor=#666666;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=10;exitPerimeter=0;" value="HTTPS/API /JWT">
+          <mxGeometry relative="1" x="-0.3235" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="660" y="160" as="point" />
+            <Array as="points">
+              <mxPoint x="290" y="300" />
+              <mxPoint x="680" y="300" />
+              <mxPoint x="680" y="160" />
+            </Array>
+            <mxPoint x="330.0000000000002" y="300" as="sourcePoint" />
+            <mxPoint x="820" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="frontend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=1;fontSize=11;strokeColor=#666666;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="nginx" value="HTTPS /api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="nginx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=1;fontSize=11;strokeColor=#666666;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="backend" value="proxy :3001">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=1;fontSize=11;strokeColor=#666666;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="mariadb" value="TCP 3306">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=1;fontSize=11;strokeColor=#d79b00;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cloudinary" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=1;fontSize=11;strokeColor=#d79b00;exitX=1;exitY=0.2;entryX=0;entryY=0.5;" target="brevo" value="HTTPS / SMTP 587">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1200" y="155" as="point" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=1;fontSize=11;strokeColor=#666666;exitX=1;exitY=0.8;entryX=0;entryY=0.5;" target="n8n" value="webhook">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1045" y="470" as="point" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="n8n" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=1;fontSize=11;strokeColor=#d79b00;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="telegram" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;" value="" vertex="1">
+          <mxGeometry height="190" width="580" x="60" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="legendTitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;" value="&lt;b&gt;Leyenda&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="200" x="80" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#66B2FF;" value="Clientes" vertex="1">
+          <mxGeometry height="24" width="100" x="102" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#97D077;" value="&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212));&quot;&gt;Oracle VPS&lt;/span&gt;" vertex="1">
+          <mxGeometry height="24" width="132" x="230" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl3" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" value="Render" vertex="1">
+          <mxGeometry height="24" width="100" x="412" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="sw4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="" vertex="1">
+          <mxGeometry height="16" width="16" x="80" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl4" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#FFB570;" value="Servicios externos (Brevo, Cloudinary, Telegram)" vertex="1">
+          <mxGeometry height="24" width="300" x="102" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="envText" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;" value="&lt;b&gt;Produccion:&lt;/b&gt; todos los nodos del diagrama.&lt;br&gt;&lt;b&gt;Local:&lt;/b&gt; docker compose - MariaDB + backend :3001 + frontend :5173 + phpMyAdmin :8080 + n8n :5678." vertex="1">
+          <mxGeometry height="70" width="540" x="80" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;fontSize=11;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="&lt;b&gt;CI/CD:&lt;/b&gt; GitHub Actions ejecuta tests (backend, web y móvil). En main despliega frontend y backend en Render vía API; el backend/BD/n8n de producción en Oracle VPS se actualizan por SSH con Docker Compose." vertex="1">
+          <mxGeometry height="60" width="610" x="700" y="720" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
